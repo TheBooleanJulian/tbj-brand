@@ -76,6 +76,7 @@ git -C ~/code/qr-forge diff
 | Start a new repo | Add it to `repos.toml` (tier, venture, wave 2). The next sync onboards it. |
 | Exempt one repo from one check | `skip = ["ui_tokens"]` on its `repos.toml` entry. |
 | Keep a repo's own licence | `license = "keep"` (or `"mit"`) on its entry. |
+| See what has drifted | The Mondays *Drift report* workflow updates the "Weekly drift report" issue; run it any time from Actions. |
 | Retire a repo | `tier = "archive"`, `successor = "new-repo"`; merge the PR, then archive on GitHub. |
 | Update the GitHub profile | `python -m tbjsync profile` → copy `dist/profile-README.md`. The sync job also refreshes it. |
 
