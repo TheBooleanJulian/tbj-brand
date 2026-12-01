@@ -74,6 +74,7 @@ class RepoEntry:
     notes: str = ""
     host: str = ""                      # target platform, one of [infra].hosts ("" = not decided yet)
     data: str = ""                      # target data store, one of [infra].data ("" = not decided yet)
+    status: str = ""                    # live | preview | not-deployed | retired ("" = unknown)
 
 
 def load_manifest(root: Path | None = None) -> dict[str, RepoEntry]:
