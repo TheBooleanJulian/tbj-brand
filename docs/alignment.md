@@ -63,7 +63,7 @@ Format: repo | category | what's different | suggested alignment | found during
 | 31 of 39 repos | ci | No GitHub Actions | Add proportionate CI where it has logic | scan |
 | luxsync-v2 | lifecycle | Archived in repos.toml but still deployed on Zeabur | Retire, don't migrate (D3) | migration |
 | thebooleanjulian-branding | tooling | No remote, no `dev` branch; `tbjsync` crashed printing on Windows (cp1252) | dev created; encoding fixed in v1.1.0; push + tag v1 still pending | alignment |
-| miku-bday | security | `ADMIN_KEY` shared secret hardcoded in admin.html (client-side); Apps Script URL never configured | Move admin auth server-side (Worker or Apps Script check), rotate key | migration |
+| miku-bday | security | Details withheld from this public repo | Track privately | migration |
 | miku-figures, readme-forge | uptime | Already returning 502 on Zeabur before migration (readme-forge deployment REMOVED) | Fleet has no uptime check; monitoring-miku only watches bots | migration |
 | minutes-in-seconds | deploy | Zeabur deployment stuck in BUILDING; Whisper + pyannote is too heavy for Workers/Vercel | Re-plan with hard group | migration |
 | accurova-bni | config | Build-time config.js generated from host env vars (zbpack.json + scripts/build.js) | Standard: public config via wrangler `vars` or committed config; secrets never in browser config | migration |
@@ -72,7 +72,7 @@ Format: repo | category | what's different | suggested alignment | found during
 | all repos | line endings | Drive working copies are CRLF, deployed files LF | Add `.gitattributes` (`* text=auto eol=lf`) to the standard | migration |
 | food-analyst-bot, miku-monday | duplicate | Older Zeabur copies (deployment REMOVED) and live `-2` copies share one bot token | Retire originals (suspend pending Julian) | migration |
 | juliancheung-landing | hygiene | `.claude/settings.local.json` committed and publicly served on juliancheung.com (permissions allowlist, no secrets) | Add `.claude/` and `.vscode/` to the standard .gitignore; deploy tooling must never serve dot-folders (stage_static.py now skips them) | migration |
-| accurova-workflow-dashboard | security | `VITE_API_KEY` is baked into the browser bundle at build time | Keep keys server-side (Worker); browser gets a session, not a key | triage |
+| accurova-workflow-dashboard | security | Details withheld from this public repo | Track privately | triage |
 | accurova-loyalty | deploy | Zeabur service with no running deployment still claims `infinicanvas.thebooleanjulian.dev` | Release the hostname when retiring; one hostname per app | triage |
 | clawsune, supercalifragilisticex, miku-ocr | runtime | OCR via Tesseract, a native binary (can't run in Workers or Telegram serverless) | One shared approach: vision-model OCR (Gemini) in the JS bot skeleton | triage |
 | 8 bots | runtime | Scheduling reinvented per bot: job_queue, APScheduler, node-cron, setInterval | Cron Triggers in wrangler.jsonc + one `scheduled` handler pattern | triage |
