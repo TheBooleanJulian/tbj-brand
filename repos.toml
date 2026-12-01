@@ -136,9 +136,13 @@ successor = "followtrain-v2"
 wave = 2
 
 [repo."followtrain-v2"]
+status = "live"
 tier = "tool"
 description = "AirDrop for socials — one QR code, everyone follows everyone, no login required."
+homepage = "https://followtrain.thebooleanjulian.dev"
 wave = 2
+host = "cloudflare-workers"
+data = "supabase"
 
 [repo."food-analyst-bot"]
 status = "live"
@@ -455,6 +459,8 @@ tier = "themed"
 venture = "fan"
 description = "MIKU IMAGES KAWAII UPLINK (M.I.K.U.)"
 wave = 2
+host = "cloudflare-workers"
+data = "supabase"
 
 [repo."thebooleanjulian-llm"]
 status = "live"
