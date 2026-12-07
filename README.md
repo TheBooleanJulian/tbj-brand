@@ -1,3 +1,5 @@
+<p align="center"><img src=".github/assets/hero.png" alt="tbj-brand: One source of truth for every TheBooleanJulian repo, and a bot that keeps them in line" width="100%"></p>
+
 <div align="center">
 
 # tbj-brand
