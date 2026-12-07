@@ -107,9 +107,11 @@ def find_section(text: str, title_regex: str, level: int = 2) -> tuple[int, int]
             m = re.search(r"<!--\s*tbj:\w+:start", text[pos:stop])
             if m:
                 stop = pos + m.start()
-            # Don't swallow a trailing horizontal rule that belongs to the footer.
+            # Stop at the first horizontal rule: what follows it (a hand-written footer or
+            # notes) belongs to the page, not to this section. A full sync converts legacy
+            # footers separately; a `--only` run must not delete them.
             chunk = text[pos:stop]
-            rule = re.search(r"\n[ \t]*---[ \t]*\n\s*\Z", chunk)
+            rule = re.search(r"\n[ \t]*---[ \t]*(?:\n|\Z)", chunk)
             if rule:
                 stop = pos + rule.start() + 1
             return pos, stop
