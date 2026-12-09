@@ -210,9 +210,13 @@ host = "cloudflare-workers"
 data = "none"
 
 [repo."Julian97.github.io"]
+status = "live"
 tier = "archive"
 license = "keep"
-description = "Thanks for checking out the Best-README-Template. If you have a suggestion"
+description = "Archived: my first photography & design portfolio site (2022–2023)."
+homepage = "https://julian97.thebooleanjulian.dev"
+host = "cloudflare-workers"
+data = "none"
 successor = "thebooleanjulian.github.io"
 wave = 2
 
