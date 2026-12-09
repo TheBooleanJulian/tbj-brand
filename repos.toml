@@ -402,13 +402,13 @@ host = "cloudflare-workers"
 data = "none"
 
 [repo."sg-satellite-studio"]
-status = "not-deployed"
+status = "live"
 tier = "tool"
 description = "Turns an animation into a photomosaic of real, traceable Sentinel-2 satellite imagery of Singapore. First showcase: Bad Apple!!"
 wave = 2
-host = "local"
+host = "cloudflare-workers"
 data = "none"
-notes = "Created 2026-12-07. Python CLI (Milestones 0-2); web app and hosting decided at Milestone 6."
+notes = "Created 2026-12-07. Python CLI renders locally. Static showcase (site/) live 2026-12-09 at sg-satellite-studio.thebooleanjulian.dev, deployed with wrangler from a local clone (media git-ignored, no Workers Builds)."
 
 [repo."snake-game"]
 tier = "external"
