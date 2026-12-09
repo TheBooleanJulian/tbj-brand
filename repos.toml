@@ -461,6 +461,14 @@ tier = "tool"
 description = "Opt-in shared building blocks for TheBooleanJulian's Telegram bots — extracted from what the bots actually do, not designed top-down."
 wave = 1
 
+[repo."thebooleanjulian-oracle"]
+status = "live"
+tier = "tool"
+host = "local"
+license = "keep"
+description = "Fleet tracker and cleaner: audit, secrets, drift, MVP triage and hygiene."
+notes = "Private (reports name files that held secrets). Weekly drift report runs in its Actions."
+
 [repo."thebooleanjulian.github.io"]
 status = "live"
 tier = "product"

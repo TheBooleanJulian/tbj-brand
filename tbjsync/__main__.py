@@ -21,7 +21,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from . import checks, render, drift
+from . import checks, render
 from .config import KIT_ROOT, Brand, build_context, load_manifest
 
 ICON = {"pass": "✓", "fixed": "✎", "fixable": "↻", "manual": "!", "info": "·"}
@@ -231,11 +231,7 @@ def main(argv=None):
     p.add_argument("--json")
     sub.add_parser("tokens")
     sub.add_parser("profile")
-    p = sub.add_parser("drift")
-    p.add_argument("--publish", metavar="OWNER/REPO", help="write the report to an issue in this repo")
     a = ap.parse_args(argv)
-    if a.cmd == "drift":
-        return drift.run(a.publish)
     if a.cmd == "audit":
         return cmd_audit(a)
     if a.cmd == "fix":
