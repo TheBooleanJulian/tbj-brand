@@ -632,9 +632,11 @@ description = "Identify fish from photos with Claude vision and log them to a lo
 wave = 2
 
 [repo."healthy-elf-wealthy-elf"]
+notes = "Ported to a Worker 2026-12-10 (on dev, not deployed); Zeabur ends 2026-12-31."
+host = "cloudflare-workers"
 tier = "tool"
 venture = "tbj"
-description = "Telegram bot that logs health habits and spending from free text, using Claude."
+description = "Telegram bot that logs health habits and spending from free text."
 wave = 2
 
 [repo."infinipixels"]
