@@ -40,7 +40,8 @@ class FakeApi:
 
 
 class DriftTest(unittest.TestCase):
-    manifest = {"known": RepoEntry("known", homepage="https://k.example"), "gone": RepoEntry("gone", status="live")}
+    manifest = {"known": RepoEntry("known", homepage="https://k.example", stage="near-mvp", next="ship it"),
+                "gone": RepoEntry("gone", status="live")}
 
     def test_collect(self):
         r = drift.collect(FakeApi(), "o", self.manifest, NOW)
@@ -54,6 +55,18 @@ class DriftTest(unittest.TestCase):
         self.assertIn("`hi @someone  x `", r["prs"][0])
         self.assertEqual(len(r["status"]), 1)
         self.assertEqual(r["errors"], [])
+        self.assertEqual(r["plan"], ["- `known`: ship it"])
+        self.assertEqual(r["stalled"], [])
+
+    def test_stalled_repo_is_listed(self):
+        class Old(FakeApi):
+            def __call__(self, method, path, body=None):
+                out = super().__call__(method, path, body)
+                if path.startswith("/users/"):
+                    out[0]["pushed_at"] = "2026-09-01T00:00:00Z"
+                return out
+        r = drift.collect(Old(), "o", self.manifest, NOW)
+        self.assertEqual(len(r["stalled"]), 1)
 
     def test_errors_are_reported(self):
         r = drift.collect(FakeApi(broken=True), "o", self.manifest, NOW)

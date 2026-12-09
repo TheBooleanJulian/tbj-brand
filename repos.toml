@@ -4,15 +4,18 @@
 # Keys: tier, venture, license (dual-agpl|mit|keep), relicense, description, homepage,
 #       successor, wave, skip = [check ids], notes,
 #       host (see brand.toml [infra].hosts), data (see [infra].data),
+#       stage = live|near-mvp|parked|retire, next = "what is left to go live" (draft triage 2026-12-10),
 #       status = live|preview|not-deployed|retired (leave out if unknown; not verified automatically)
 
 [repo."3dp-tycoon"]
+stage = "live"
 status = "live"
 tier = "themed"
 description = "Build your 3D printing empire from a single bedroom printer."
 wave = 2
 
 [repo."accurova-bni"]
+stage = "live"
 status = "live"
 tier = "product"
 venture = "accurova"
@@ -23,6 +26,8 @@ host = "cloudflare-workers"
 data = "supabase"
 
 [repo."accurova-card"]
+stage = "near-mvp"
+next = "Merge the open CI PR, apply the schema, paste the Hyperdrive id"
 status = "preview"
 tier = "product"
 venture = "accurova"
@@ -30,6 +35,8 @@ description = "A digital business card / landing page for Accurova, scanned most
 wave = 1
 
 [repo."accurova-live-event"]
+stage = "near-mvp"
+next = "Port to Workers as its own session (client PII)"
 status = "preview"
 host = "cloudflare-workers"
 tier = "product"
@@ -38,6 +45,8 @@ description = "Mobile-first event landing page + admin dashboard — one deploym
 wave = 1
 
 [repo."accurova-loyalty"]
+stage = "near-mvp"
+next = "Choose an email OTP provider (Resend or Cloudflare Email Sending), then port"
 status = "not-deployed"
 tier = "product"
 venture = "accurova"
@@ -48,6 +57,7 @@ data = "supabase"
 homepage = "https://loyalty.accurova.com"
 
 [repo."accurova-payment"]
+stage = "live"
 status = "live"
 tier = "product"
 venture = "accurova"
@@ -65,6 +75,7 @@ description = "A desktop app that scans your PhotoVault-style folders and keeps 
 wave = 1
 
 [repo."accurova-site"]
+stage = "live"
 status = "live"
 tier = "product"
 venture = "accurova"
@@ -75,6 +86,8 @@ host = "cloudflare-workers"
 data = "none"
 
 [repo."accurova-workflow-dashboard"]
+stage = "near-mvp"
+next = "Set the 5 secrets and uncomment routes per the migration handover"
 status = "preview"
 tier = "product"
 venture = "accurova"
@@ -88,6 +101,7 @@ description = "Reset your AnyDesk ID cleanly — a Windows utility with backup/r
 wave = 2
 
 [repo."are-you-donkey"]
+stage = "live"
 status = "live"
 tier = "themed"
 description = "A single-file Dunning-Kruger quizlet that plots your confidence vs. your actual score — so you can see exactly where you land."
@@ -110,12 +124,14 @@ successor = "thebooleanjulian.github.io"
 wave = 2
 
 [repo."chuckleclips"]
+stage = "live"
 status = "live"
 tier = "themed"
 description = "Unified social media feed aggregator + website for Chuckleclips, a Singaporean comedy skit channel."
 wave = 2
 
 [repo."deckmate"]
+stage = "live"
 status = "live"
 tier = "themed"
 description = "A beginner-friendly two-deck YouTube DJ mixer — beatmatching, crossfading, and tempo control, all client-side with no backend."
@@ -142,6 +158,7 @@ successor = "followtrain-v2"
 wave = 2
 
 [repo."followtrain-v2"]
+stage = "live"
 status = "live"
 tier = "tool"
 description = "AirDrop for socials — one QR code, everyone follows everyone, no login required."
@@ -151,6 +168,7 @@ host = "cloudflare-workers"
 data = "supabase"
 
 [repo."food-analyst-bot"]
+stage = "live"
 status = "live"
 tier = "tool"
 description = "Telegram bot that analyzes food photos and tracks your nutrition — powered by Claude AI."
@@ -183,12 +201,14 @@ description = "Watches your Instagram account and auto-announces new posts to Te
 wave = 2
 
 [repo."infinicanvas"]
+stage = "live"
 status = "live"
 tier = "themed"
 description = "A real-time collaborative 65536×65536 pixel canvas — draw, type, and create together anywhere on an infinite grid."
 wave = 2
 
 [repo."invoice-forge"]
+stage = "live"
 status = "live"
 tier = "product"
 description = "Single-page invoice generator for Upteach lessons and Accurova shoots, with PayNow QR."
@@ -198,6 +218,7 @@ data = "none"
 notes = "Serves both Upteach and Accurova; kept under the TheBooleanJulian venture."
 
 [repo."iq-aptitude-test"]
+stage = "live"
 status = "live"
 tier = "themed"
 description = "An interactive IQ aptitude practice quiz with 20 questions, instant feedback, and printable worksheet export."
@@ -213,6 +234,7 @@ successor = "thebooleanjulian.github.io"
 wave = 2
 
 [repo."juliancheung-landing"]
+stage = "live"
 status = "live"
 tier = "tool"
 description = "Personal landing page for Julian Cheung Jun Yan, linking his three ventures in one place."
@@ -221,6 +243,7 @@ host = "cloudflare-workers"
 data = "none"
 
 [repo."license-finder"]
+stage = "live"
 status = "live"
 host = "cloudflare-workers"
 tier = "product"
@@ -244,6 +267,7 @@ successor = "luxsync-v3"
 wave = 2
 
 [repo."luxsync-v3"]
+stage = "live"
 status = "live"
 host = "cloudflare-workers"
 tier = "product"
@@ -270,17 +294,22 @@ successor = "mikew-gcal-v3"
 wave = 2
 
 [repo."mikew-gcal-v3"]
+stage = "near-mvp"
+next = "Zeabur shuts down 2026-12-31: port to Workers or retire"
 tier = "tool"
 description = "Telegram bot that scrapes FattKew / OneBoyBand's NAC busking schedule and posts it to a group chat — automatically or on demand."
 wave = 2
 
 [repo."miku-bday"]
+stage = "near-mvp"
+next = "Zeabur shuts down 2026-12-31: port to Workers or retire; move 6 GB of videos off the site first"
 tier = "themed"
 venture = "fan"
 description = "A sci-fi futuristic countdown landing page for Hatsune Miku's 19th birthday celebration, with an auto-unlocking schedule and live leaderboard."
 wave = 2
 
 [repo."miku-figures"]
+stage = "live"
 status = "live"
 tier = "themed"
 venture = "fan"
@@ -290,6 +319,7 @@ host = "cloudflare-workers"
 data = "none"
 
 [repo."miku-kahoot"]
+stage = "live"
 status = "live"
 tier = "themed"
 venture = "fan"
@@ -297,6 +327,7 @@ description = "A Kahoot-style live quiz built for Hatsune Miku's 19th birthday e
 wave = 2
 
 [repo."miku-keytar"]
+stage = "live"
 status = "live"
 tier = "themed"
 venture = "fan"
@@ -306,6 +337,7 @@ host = "cloudflare-workers"
 data = "none"
 
 [repo."miku-monday"]
+stage = "live"
 status = "live"
 tier = "tool"
 venture = "fan"
@@ -316,12 +348,15 @@ data = "supabase"
 notes = "Live on Workers since 2026-10-27; schema miku_monday via Hyperdrive; uses thebooleanjulian-bot-core."
 
 [repo."miku-ocr"]
+stage = "near-mvp"
+next = "Zeabur shuts down 2026-12-31: port to Workers or retire"
 tier = "tool"
 venture = "fan"
 description = "A Telegram bot that reads text out of images — English, Japanese, or Chinese — and hands it back clean and copy-paste-ready, with optional translation between the three."
 wave = 0
 
 [repo."miku-singlish-word-of-the-day"]
+stage = "live"
 status = "live"
 tier = "tool"
 venture = "fan"
@@ -329,6 +364,7 @@ description = "A Telegram bot that posts a daily Singlish word at 6am SGT, paire
 wave = 2
 
 [repo."miku-watch"]
+stage = "live"
 status = "live"
 tier = "themed"
 venture = "fan"
@@ -338,23 +374,31 @@ host = "cloudflare-workers"
 data = "none"
 
 [repo."mikuquest"]
+stage = "near-mvp"
+next = "Zeabur shuts down 2026-12-31: port to Workers or retire"
 tier = "themed"
 venture = "fan"
 description = "Telegram-native gamified task manager with Helium-3 rewards, streaks & daily debrief — built for solopreneurs juggling too many things at once."
 wave = 2
 
 [repo."minutes-in-seconds"]
+stage = "parked"
+next = "Whisper and pyannote are too heavy for Workers; Oracle VM was chosen"
 tier = "product"
 description = "Speaker-diarized transcription for meetings and lectures — English & Mandarin, built with Whisper + pyannote + FastAPI."
 wave = 1
 
 [repo."monitoring-miku"]
+stage = "near-mvp"
+next = "Zeabur shuts down 2026-12-31: port to Workers or retire"
 tier = "tool"
 venture = "fan"
 description = "Fleet operations bot that monitors, debugs, and operates your Zeabur-hosted Telegram bots from a single chat interface."
 wave = 2
 
 [repo."no-safe-orbit"]
+stage = "parked"
+next = "Milestones 0-10 done; review the 2 open PRs"
 host = "local"
 tier = "themed"
 description = "Back up now** — a dated copy in `backups/` beside the save), **Stats"
@@ -379,12 +423,14 @@ description = "Automatically tag your Pixiv bookmarks by category — based on a
 wave = 2
 
 [repo."probe-seo-analyzer"]
+stage = "live"
 status = "live"
 tier = "product"
 description = "Point a URL at Probe and get an AI-powered audit covering SEO and AI-answer-engine readiness in seconds."
 wave = 1
 
 [repo."qr-forge"]
+stage = "live"
 status = "live"
 host = "cloudflare-workers"
 tier = "product"
@@ -393,18 +439,23 @@ description = "Single-file, browser-based QR code designer — no build step, no
 wave = 0
 
 [repo."readme-forge"]
+stage = "live"
 status = "live"
 tier = "product"
 description = "Drop a GitHub repo link in, get a README written from a template — instantly."
 wave = 0
 
 [repo."rothko-cal"]
+stage = "near-mvp"
+next = "Set Google OAuth and session secrets, then deploy"
 status = "preview"
 tier = "product"
 description = "A visual planning toolkit for turning Google Calendar into an intentional, legible system."
 wave = 1
 
 [repo."inner-constellation"]
+stage = "parked"
+next = "Never ran; decide whether to launch"
 status = "not-deployed"
 tier = "product"
 description = "A private, multi-user interview app that builds a personal \"second brain\" document across ten life domains."
@@ -414,6 +465,7 @@ data = "supabase"
 notes = "Renamed from second-brain on 2026-10-27."
 
 [repo."see-your-voice"]
+stage = "live"
 status = "live"
 tier = "product"
 description = "Live voice-to-keyboard visualisation and verbal-delivery trainer that runs entirely in the browser."
@@ -444,6 +496,8 @@ description = "A drag-and-drop stream overlay designer for OBS."
 wave = 1
 
 [repo."Supercalifragilisticex"]
+stage = "near-mvp"
+next = "Zeabur shuts down 2026-12-31: port to Workers or retire; dev is 4 commits ahead of master"
 status = "preview"
 host = "cloudflare-workers"
 tier = "tool"
@@ -462,6 +516,7 @@ description = "Opt-in shared building blocks for TheBooleanJulian's Telegram bot
 wave = 1
 
 [repo."thebooleanjulian.github.io"]
+stage = "live"
 status = "live"
 tier = "product"
 description = "Personal landing page and live project showcase for TheBooleanJulian."
@@ -469,6 +524,8 @@ homepage = "https://thebooleanjulian.dev"
 wave = 1
 
 [repo."tideline"]
+stage = "retire"
+next = "Empty repository: push a first commit or delete"
 tier = "tool"
 wave = 2
 notes = "Empty repository (no commits). Push a first commit or delete it."
@@ -488,6 +545,8 @@ license = "mit"
 wave = 2
 
 [repo."xymiku-site"]
+stage = "near-mvp"
+next = "Connect Workers Builds so the daily Instagram refresh reaches production"
 status = "preview"
 tier = "themed"
 venture = "fan"
@@ -497,6 +556,7 @@ host = "cloudflare-workers"
 data = "supabase"
 
 [repo."thebooleanjulian-llm"]
+stage = "live"
 status = "live"
 tier = "tool"
 description = "Internal LLM gateway for the TBJ fleet: auth, guardrails, routing across FreeLLMAPI and paid keys, observability, eval gate."
@@ -510,6 +570,7 @@ tier = "archive"
 wave = 2
 
 [repo."accurova-graphene"]
+stage = "live"
 tier = "product"
 venture = "accurova"
 description = "Browser-based, layer-based graphic editor that composes marketing designs from authentic, unmodified assets."
@@ -518,6 +579,8 @@ homepage = "https://graphene.accurova.com"
 wave = 2
 
 [repo."accurova-imaginarium"]
+stage = "near-mvp"
+next = "Only a mock-AI demo is live; connect the OpenAI and Supabase adapters"
 tier = "product"
 venture = "accurova"
 description = "AI preshoot moodboards, node editor, shot planning and client approvals."
@@ -527,6 +590,8 @@ notes = "Browser-only demo with mock AI as of README on 2026-12-01."
 wave = 2
 
 [repo."accurova-photobooth"]
+stage = "near-mvp"
+next = "Validate M1 camera on the physical iPad, then wire the kiosk to the API"
 status = "preview"
 tier = "product"
 venture = "accurova"
@@ -535,6 +600,8 @@ notes = "README: M0 and M1 built; M1 needs validating on iPad."
 wave = 2
 
 [repo."accurova-pixelrelay"]
+stage = "near-mvp"
+next = "Promote dev (13 commits) to main, deploy, run one real group edit"
 status = "not-deployed"
 tier = "product"
 venture = "accurova"
@@ -543,6 +610,7 @@ notes = "main had only .gitignore on 2026-12-01; check dev and feature branches.
 wave = 2
 
 [repo."accurova-rhenium"]
+stage = "live"
 tier = "product"
 venture = "accurova"
 description = "Reel, polaroid recap, interview and presentation video pipeline with a local studio UI."
@@ -558,6 +626,7 @@ description = "Background removal web app and Telegram bot sharing one cutout co
 wave = 2
 
 [repo."bot-core-canary"]
+stage = "live"
 status = "live"
 host = "cloudflare-workers"
 tier = "tool"
@@ -566,6 +635,7 @@ description = "Canary service that redeploys first when thebooleanjulian-bot-cor
 wave = 2
 
 [repo."card-connect"]
+stage = "live"
 status = "live"
 host = "cloudflare-workers"
 tier = "tool"
@@ -608,6 +678,7 @@ description = "Telegram bot that logs health habits and spending from free text,
 wave = 2
 
 [repo."infinipixels"]
+stage = "live"
 tier = "themed"
 venture = "tbj"
 description = "Live collaborative 1000x1000 pixel canvas."
@@ -629,6 +700,8 @@ description = "Shared standards, agent instructions, repo registry and sync engi
 wave = 2
 
 [repo."transparent-bg"]
+stage = "retire"
+next = "Overlaps background-be-gone; confirm it replaces this"
 tier = "tool"
 venture = "tbj"
 description = "Telegram bot that removes image backgrounds."
@@ -636,6 +709,8 @@ notes = "Possible overlap with background-be-gone."
 wave = 2
 
 [repo."whatgrantleh"]
+stage = "parked"
+next = "Concept only, no code"
 tier = "tool"
 venture = "tbj"
 description = "Concept for matching Singapore SMEs to government grants."

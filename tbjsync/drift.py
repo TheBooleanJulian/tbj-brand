@@ -84,7 +84,7 @@ def collect(api, owner: str, manifest: dict, now: datetime) -> dict:
     if not repos:
         raise RuntimeError(f"no repositories returned for {owner}")
     report = {"unregistered": [], "missing": [], "dev": [], "branches": [], "prs": [], "status": [],
-              "errors": [], "total": len(repos), "scanned": 0, "unknown": 0}
+              "stalled": [], "plan": [], "errors": [], "total": len(repos), "scanned": 0, "unknown": 0}
     for name, r in sorted(repos.items(), key=lambda kv: kv[0].lower()):
         if not r["fork"] and name not in manifest:
             report["unregistered"].append(f"- [{name}]({r['html_url']}) (created {r['created_at'][:10]})")
@@ -96,6 +96,15 @@ def collect(api, owner: str, manifest: dict, now: datetime) -> dict:
         url = e.homepage or (repos.get(name) or {}).get("homepage") or ""
         if url:
             report["status"].append(f"- {code(name)} has a homepage ({code(url)}) but no status")
+    for name, e in sorted(manifest.items(), key=lambda kv: kv[0].lower()):
+        if e.stage == "near-mvp":
+            report["plan"].append(f"- {code(name)}: {e.next or 'no next step recorded'}")
+        r = repos.get(name)
+        idle = r and r.get("pushed_at") and now - when(r["pushed_at"]) > timedelta(days=RECENT_DAYS)
+        if r and idle and e.status not in ("live", "retired") and e.stage not in ("parked", "retire") \
+                and e.tier not in ("archive", "external"):
+            report["stalled"].append(f"- [{name}]({r['html_url']}): last push {r['pushed_at'][:10]}, "
+                                     f"status {e.status or 'unknown'}, stage {e.stage or 'not triaged'}")
     for name, r in sorted(repos.items(), key=lambda kv: kv[0].lower()):
         entry = manifest.get(name)
         if r["fork"] or r["archived"] or (entry and entry.tier in ("archive", "external")):
@@ -118,6 +127,8 @@ def collect(api, owner: str, manifest: dict, now: datetime) -> dict:
 SECTIONS = [
     ("errors", "Not checked (errors)"),
     ("unregistered", "On GitHub but not in repos.toml"),
+    ("stalled", f"Stalled: not live and no push in {RECENT_DAYS} days"),
+    ("plan", "Near-MVP: what is left to go live"),
     ("dev", "dev not yet promoted"),
     ("branches", "Unmerged branches (may include squash-merged work)"),
     ("prs", f"Pull requests open over {STALE_PR_DAYS} days"),

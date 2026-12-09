@@ -74,6 +74,8 @@ class RepoEntry:
     notes: str = ""
     host: str = ""                      # target platform, one of [infra].hosts ("" = not decided yet)
     data: str = ""                      # target data store, one of [infra].data ("" = not decided yet)
+    stage: str = ""                     # live | near-mvp | parked | retire ("" = not triaged)
+    next: str = ""                      # one line: what is left to reach live
     status: str = ""                    # live | preview | not-deployed | retired ("" = unknown)
 
 
