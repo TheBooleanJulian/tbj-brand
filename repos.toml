@@ -30,12 +30,15 @@ description = "A digital business card / landing page for Accurova, scanned most
 wave = 1
 
 [repo."accurova-live-event"]
+status = "preview"
+host = "cloudflare-workers"
 tier = "product"
 venture = "accurova"
 description = "Mobile-first event landing page + admin dashboard — one deployment serves every live event via a unique QR-code URL."
 wave = 1
 
 [repo."accurova-loyalty"]
+status = "not-deployed"
 tier = "product"
 venture = "accurova"
 description = "One points ledger, three access points: Telegram bot, web portal, QR codes."
@@ -55,6 +58,7 @@ host = "cloudflare-workers"
 data = "none"
 
 [repo."accurova-photovault-tracker"]
+host = "local"
 tier = "product"
 venture = "accurova"
 description = "A desktop app that scans your PhotoVault-style folders and keeps a Google Sheet of RAW-vs-processed shoot progress up to date."
@@ -78,6 +82,7 @@ description = "Photoshoot processing tracker for photography & videography, back
 wave = 1
 
 [repo."anydesk-reset"]
+host = "local"
 tier = "tool"
 description = "Reset your AnyDesk ID cleanly — a Windows utility with backup/restore support."
 wave = 2
@@ -124,6 +129,7 @@ description = "Telegram bot that geolocates any photo using Claude Vision and 10
 wave = 2
 
 [repo."exifinator"]
+host = "local"
 tier = "product"
 venture = "accurova"
 description = "A lightweight local desktop tool for reading *and* batch-editing photo metadata — no browser, no upload."
@@ -151,6 +157,7 @@ description = "Telegram bot that analyzes food photos and tracks your nutrition 
 wave = 2
 
 [repo."fortune-cookie-simulator"]
+host = "local"
 tier = "themed"
 description = "Crack open virtual fortune cookies in your terminal — ASCII art included."
 wave = 2
@@ -162,6 +169,7 @@ description = "4 billion tokens per month.  29 free LLM providers. 358 free mode
 wave = 2
 
 [repo."google-reviews-proxy"]
+status = "not-deployed"
 tier = "tool"
 wave = 2
 
@@ -213,6 +221,8 @@ host = "cloudflare-workers"
 data = "none"
 
 [repo."license-finder"]
+status = "live"
+host = "cloudflare-workers"
 tier = "product"
 description = "Instantly find the right open-source license — for developers who don't want to read walls of legal text."
 wave = 1
@@ -234,12 +244,15 @@ successor = "luxsync-v3"
 wave = 2
 
 [repo."luxsync-v3"]
+status = "live"
+host = "cloudflare-workers"
 tier = "product"
 venture = "accurova"
 description = "A premium, dependency-free photo gallery that turns any public Google Drive or Dropbox folder into a scrollable, previewable, downloadable client gallery."
 wave = 1
 
 [repo."MacroPad"]
+host = "local"
 tier = "tool"
 description = "AutoHotkey remapper for a 16-key + dual-encoder USB macro pad, with per-device kernel-level input capture."
 wave = 2
@@ -342,21 +355,25 @@ description = "Fleet operations bot that monitors, debugs, and operates your Zea
 wave = 2
 
 [repo."no-safe-orbit"]
+host = "local"
 tier = "themed"
 description = "Back up now** — a dated copy in `backups/` beside the save), **Stats"
 wave = 2
 
 [repo."NumberGuessingGame"]
+host = "local"
 tier = "themed"
 description = "A classic number guessing game in Python — Julian's first program, rebuilt from TI-84 BASIC."
 wave = 2
 
 [repo."pixel-scout"]
+host = "local"
 tier = "product"
 description = "Live screen color picker and magnifier overlay for designers and developers."
 wave = 1
 
 [repo."pixiv-organiser"]
+host = "local"
 tier = "tool"
 description = "Automatically tag your Pixiv bookmarks by category — based on artwork tags and NSFW rating."
 wave = 2
@@ -368,6 +385,8 @@ description = "Point a URL at Probe and get an AI-powered audit covering SEO and
 wave = 1
 
 [repo."qr-forge"]
+status = "live"
+host = "cloudflare-workers"
 tier = "product"
 license = "mit"
 description = "Single-file, browser-based QR code designer — no build step, no backend."
@@ -386,6 +405,7 @@ description = "A visual planning toolkit for turning Google Calendar into an int
 wave = 1
 
 [repo."inner-constellation"]
+status = "not-deployed"
 tier = "product"
 description = "A private, multi-user interview app that builds a personal \"second brain\" document across ten life domains."
 wave = 1
@@ -418,11 +438,14 @@ wave = 2
 notes = "Fork carrying AGPLv3 + commercial licence — review."
 
 [repo."stream-overlay-studio"]
+status = "not-deployed"
 tier = "product"
 description = "A drag-and-drop stream overlay designer for OBS."
 wave = 1
 
 [repo."Supercalifragilisticex"]
+status = "preview"
+host = "cloudflare-workers"
 tier = "tool"
 venture = "accurova"
 description = "A Telegram bot + FastAPI backend that turns a photo or message into a Google Calendar event — the foundation for Accurova Calendar, a photography business operations system."
@@ -439,6 +462,7 @@ description = "Opt-in shared building blocks for TheBooleanJulian's Telegram bot
 wave = 1
 
 [repo."thebooleanjulian.github.io"]
+status = "live"
 tier = "product"
 description = "Personal landing page and live project showcase for TheBooleanJulian."
 homepage = "https://thebooleanjulian.dev"
@@ -450,6 +474,7 @@ wave = 2
 notes = "Empty repository (no commits). Push a first commit or delete it."
 
 [repo."vaultflow-ingest"]
+host = "local"
 tier = "product"
 venture = "accurova"
 description = "A Windows GUI tool that ingests SD card photos and video into a dated vault — sorted by capture date, deduped, verified, then ready to format."
@@ -502,6 +527,7 @@ notes = "Browser-only demo with mock AI as of README on 2026-12-01."
 wave = 2
 
 [repo."accurova-photobooth"]
+status = "preview"
 tier = "product"
 venture = "accurova"
 description = "Self-service AI photo-booth platform."
@@ -509,6 +535,7 @@ notes = "README: M0 and M1 built; M1 needs validating on iPad."
 wave = 2
 
 [repo."accurova-pixelrelay"]
+status = "not-deployed"
 tier = "product"
 venture = "accurova"
 description = "Group photo edit hand-out by Room PIN, merge, review and export."
@@ -531,36 +558,44 @@ description = "Background removal web app and Telegram bot sharing one cutout co
 wave = 2
 
 [repo."bot-core-canary"]
+status = "live"
+host = "cloudflare-workers"
 tier = "tool"
 venture = "tbj"
 description = "Canary service that redeploys first when thebooleanjulian-bot-core changes."
 wave = 2
 
 [repo."card-connect"]
+status = "live"
+host = "cloudflare-workers"
 tier = "tool"
 venture = "tbj"
 description = "Telegram bot that turns a name-card photo into a contact, greeting and follow-up pipeline."
 wave = 2
 
 [repo."claude-ingest"]
+host = "local"
 tier = "tool"
 venture = "tbj"
 description = "Turn a claude.ai data export into project folders and GitHub repos."
 wave = 2
 
 [repo."disk-diff"]
+host = "local"
 tier = "tool"
 venture = "tbj"
 description = "Compare two disks or folders and sync the differences."
 wave = 2
 
 [repo."educare4u-timesheet"]
+status = "not-deployed"
 tier = "tool"
 venture = "tbj"
 description = "Turn a month of Google Calendar lessons into a tutoring-centre timesheet."
 wave = 2
 
 [repo."fishlens"]
+host = "local"
 tier = "tool"
 venture = "tbj"
 description = "Identify fish from photos with Claude vision and log them to a local database."
@@ -581,6 +616,7 @@ homepage = "https://infinipixels.thebooleanjulian.dev"
 wave = 2
 
 [repo."stark-db"]
+status = "not-deployed"
 tier = "themed"
 venture = "fan"
 description = "Single-file sci-fi suit archive database page."
@@ -613,6 +649,8 @@ description = "WhatsApp link shortener with custom pre-filled messages."
 wave = 2
 
 [repo."xy-hairclip"]
+status = "preview"
+host = "cloudflare-workers"
 tier = "themed"
 venture = "fan"
 description = "Number board for a limited edition XYMIKU.39 hairclip."
