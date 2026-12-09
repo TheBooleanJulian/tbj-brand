@@ -124,6 +124,8 @@ host = "cloudflare-workers"
 data = "none"
 
 [repo."dontkenadoxx"]
+notes = "Port from Zeabur to a Worker decided 2026-12-10 (Zeabur ends 2026-12-31)."
+host = "cloudflare-workers"
 tier = "tool"
 description = "Telegram bot that geolocates any photo using Claude Vision and 10-category OSINT analysis."
 wave = 2
@@ -178,6 +180,8 @@ tier = "archive"
 wave = 2
 
 [repo."ig-uwu-bot"]
+notes = "Port from Zeabur to a Worker decided 2026-12-10 (Zeabur ends 2026-12-31)."
+host = "cloudflare-workers"
 tier = "tool"
 description = "Watches your Instagram account and auto-announces new posts to Telegram — no scraping, no stored password, no ban risk."
 wave = 2
@@ -270,7 +274,9 @@ successor = "mikew-gcal-v3"
 wave = 2
 
 [repo."mikew-gcal-v3"]
-tier = "tool"
+notes = "Retired 2026-12-10: down (502) since the Zeabur migration."
+status = "retired"
+tier = "archive"
 description = "Telegram bot that scrapes FattKew / OneBoyBand's NAC busking schedule and posts it to a group chat — automatically or on demand."
 wave = 2
 
@@ -316,6 +322,8 @@ data = "supabase"
 notes = "Live on Workers since 2026-10-27; schema miku_monday via Hyperdrive; uses thebooleanjulian-bot-core."
 
 [repo."miku-ocr"]
+notes = "Port from Zeabur to a Worker decided 2026-12-10 (Zeabur ends 2026-12-31)."
+host = "cloudflare-workers"
 tier = "tool"
 venture = "fan"
 description = "A Telegram bot that reads text out of images — English, Japanese, or Chinese — and hands it back clean and copy-paste-ready, with optional translation between the three."
@@ -338,18 +346,24 @@ host = "cloudflare-workers"
 data = "none"
 
 [repo."mikuquest"]
+notes = "Port from Zeabur to a Worker decided 2026-12-10 (Zeabur ends 2026-12-31)."
+host = "cloudflare-workers"
 tier = "themed"
 venture = "fan"
 description = "Telegram-native gamified task manager with Helium-3 rewards, streaks & daily debrief — built for solopreneurs juggling too many things at once."
 wave = 2
 
 [repo."minutes-in-seconds"]
+notes = "Runs locally from 2026-12-10: too heavy for Workers; Zeabur copy ends 2026-12-31."
+host = "local"
 tier = "product"
 description = "Speaker-diarized transcription for meetings and lectures — English & Mandarin, built with Whisper + pyannote + FastAPI."
 wave = 1
 
 [repo."monitoring-miku"]
-tier = "tool"
+notes = "Retired 2026-12-10: down (502) since the Zeabur migration."
+status = "retired"
+tier = "archive"
 venture = "fan"
 description = "Fleet operations bot that monitors, debugs, and operates your Zeabur-hosted Telegram bots from a single chat interface."
 wave = 2
@@ -452,6 +466,8 @@ description = "A Telegram bot + FastAPI backend that turns a photo or message in
 wave = 2
 
 [repo."tg-to-wa"]
+notes = "Runs locally from 2026-12-10: too heavy for Workers; Zeabur copy ends 2026-12-31."
+host = "local"
 tier = "tool"
 description = "Auto-forward posts from a Telegram channel to a WhatsApp group — text, photos, videos, GIFs, audio, documents, stickers, and polls."
 wave = 2
@@ -560,6 +576,8 @@ notes = "Formerly TBJ-reels. The website drives a studio running locally."
 wave = 2
 
 [repo."background-be-gone"]
+notes = "Runs locally from 2026-12-10: too heavy for Workers; Zeabur copy ends 2026-12-31."
+host = "local"
 tier = "tool"
 venture = "tbj"
 description = "Background removal web app and Telegram bot sharing one cutout core."
@@ -637,10 +655,12 @@ description = "Shared standards, agent instructions, repo registry and sync engi
 wave = 2
 
 [repo."transparent-bg"]
-tier = "tool"
+successor = "background-be-gone"
+status = "retired"
+tier = "archive"
 venture = "tbj"
 description = "Telegram bot that removes image backgrounds."
-notes = "Possible overlap with background-be-gone."
+notes = "Retired 2026-12-10: duplicate of background-be-gone."
 wave = 2
 
 [repo."whatgrantleh"]
