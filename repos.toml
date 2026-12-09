@@ -647,12 +647,14 @@ status = "live"
 homepage = "https://infinipixels.thebooleanjulian.dev"
 wave = 2
 
-[repo."stark-db"]
-status = "not-deployed"
+[repo."stark-armoury"]
+status = "live"
 tier = "themed"
 venture = "fan"
-description = "Single-file sci-fi suit archive database page."
+description = "Iron Man MCU suit armoury: one tall wall of every Mark, viewed from a moving platform. Single-file page."
 wave = 2
+host = "cloudflare-workers"
+data = "none"
 
 [repo."tbj-brand"]
 tier = "tool"
