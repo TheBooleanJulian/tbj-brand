@@ -340,6 +340,15 @@ venture = "fan"
 description = "A Telegram bot that posts a daily Singlish word at 6am SGT, paired with a fresh Miku-voiced example generated live by Gemini."
 wave = 2
 
+[repo."miku-tts"]
+status = "not-deployed"
+tier = "themed"
+venture = "fan"
+description = "Local-first narration studio: write English narration, generate speech with Kokoro on your own GPU, export WAV for video."
+wave = 2
+host = "local"
+notes = "Windows desktop tool launched with start.bat; private repo. Never loads or automates the Miku voicebanks."
+
 [repo."miku-watch"]
 status = "live"
 tier = "themed"
