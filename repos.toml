@@ -341,13 +341,15 @@ description = "A Telegram bot that posts a daily Singlish word at 6am SGT, paire
 wave = 2
 
 [repo."miku-tts"]
-status = "not-deployed"
+status = "live"
 tier = "themed"
 venture = "fan"
 description = "Local-first narration studio: write English narration, generate speech with Kokoro on your own GPU, export WAV for video."
+homepage = "https://miku-tts.thebooleanjulian.dev"
 wave = 2
 host = "local"
-notes = "Windows desktop tool launched with start.bat; private repo. Never loads or automates the Miku voicebanks."
+data = "none"
+notes = "Desktop app is a local Windows tool (start.bat). The homepage is a browser demo: Worker miku-tts-demo (static assets from web/, wrangler.jsonc there), and the model runs in the visitor's browser. Deployed manually with wrangler because the model parts are not in the repo, so no Workers Builds. Private repo. Never loads or automates the Miku voicebanks."
 
 [repo."miku-watch"]
 status = "live"
