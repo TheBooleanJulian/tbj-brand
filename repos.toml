@@ -701,3 +701,11 @@ venture = "fan"
 description = "Number board for a limited edition XYMIKU.39 hairclip."
 homepage = "https://xy-hairclip.thebooleanjulian.dev"
 wave = 2
+
+[repo."animap-sg"]
+status = "not-deployed"
+tier = "product"
+venture = "fan"
+description = "Map-first discovery for Singapore's anime, cosplay, doujin and J-pop-culture events. Explore the scene."
+host = "cloudflare-workers"
+data = "supabase"
