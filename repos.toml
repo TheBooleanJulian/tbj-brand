@@ -579,6 +579,15 @@ description = "Group photo edit hand-out by Room PIN, merge, review and export."
 notes = "main had only .gitignore on 2026-12-01; check dev and feature branches."
 wave = 2
 
+[repo."accurova-studio"]
+tier = "product"
+venture = "accurova"
+description = "Local-first photography production pipeline: import, cull, develop, retouch, batch, export, proof and deliver."
+status = "not-deployed"
+host = "local"
+notes = "Started 2026-12-12. Local desktop app (Python + local web UI). Phase 0 docs and Phase 1 scaffold on feature/phase-0. Will absorb vaultflow-ingest, exifinator and accurova-photovault-tracker (successor once at parity)."
+wave = 2
+
 [repo."accurova-rhenium"]
 tier = "product"
 venture = "accurova"
