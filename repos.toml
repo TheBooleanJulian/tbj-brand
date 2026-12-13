@@ -30,12 +30,15 @@ description = "A digital business card / landing page for Accurova, scanned most
 wave = 1
 
 [repo."accurova-live-event"]
+status = "preview"
+host = "cloudflare-workers"
 tier = "product"
 venture = "accurova"
 description = "Mobile-first event landing page + admin dashboard — one deployment serves every live event via a unique QR-code URL."
 wave = 1
 
 [repo."accurova-loyalty"]
+status = "not-deployed"
 tier = "product"
 venture = "accurova"
 description = "One points ledger, three access points: Telegram bot, web portal, QR codes."
@@ -55,6 +58,7 @@ host = "cloudflare-workers"
 data = "none"
 
 [repo."accurova-photovault-tracker"]
+host = "local"
 tier = "product"
 venture = "accurova"
 description = "A desktop app that scans your PhotoVault-style folders and keeps a Google Sheet of RAW-vs-processed shoot progress up to date."
@@ -78,6 +82,7 @@ description = "Photoshoot processing tracker for photography & videography, back
 wave = 1
 
 [repo."anydesk-reset"]
+host = "local"
 tier = "tool"
 description = "Reset your AnyDesk ID cleanly — a Windows utility with backup/restore support."
 wave = 2
@@ -119,11 +124,14 @@ host = "cloudflare-workers"
 data = "none"
 
 [repo."dontkenadoxx"]
+notes = "Port from Zeabur to a Worker decided 2026-12-10 (Zeabur ends 2026-12-31)."
+host = "cloudflare-workers"
 tier = "tool"
 description = "Telegram bot that geolocates any photo using Claude Vision and 10-category OSINT analysis."
 wave = 2
 
 [repo."exifinator"]
+host = "local"
 tier = "product"
 venture = "accurova"
 description = "A lightweight local desktop tool for reading *and* batch-editing photo metadata — no browser, no upload."
@@ -136,9 +144,13 @@ successor = "followtrain-v2"
 wave = 2
 
 [repo."followtrain-v2"]
+status = "live"
 tier = "tool"
 description = "AirDrop for socials — one QR code, everyone follows everyone, no login required."
+homepage = "https://followtrain.thebooleanjulian.dev"
 wave = 2
+host = "cloudflare-workers"
+data = "supabase"
 
 [repo."food-analyst-bot"]
 status = "live"
@@ -147,6 +159,7 @@ description = "Telegram bot that analyzes food photos and tracks your nutrition 
 wave = 2
 
 [repo."fortune-cookie-simulator"]
+host = "local"
 tier = "themed"
 description = "Crack open virtual fortune cookies in your terminal — ASCII art included."
 wave = 2
@@ -158,6 +171,7 @@ description = "4 billion tokens per month.  29 free LLM providers. 358 free mode
 wave = 2
 
 [repo."google-reviews-proxy"]
+status = "not-deployed"
 tier = "tool"
 wave = 2
 
@@ -166,6 +180,8 @@ tier = "archive"
 wave = 2
 
 [repo."ig-uwu-bot"]
+notes = "Port from Zeabur to a Worker decided 2026-12-10 (Zeabur ends 2026-12-31)."
+host = "cloudflare-workers"
 tier = "tool"
 description = "Watches your Instagram account and auto-announces new posts to Telegram — no scraping, no stored password, no ban risk."
 wave = 2
@@ -194,9 +210,13 @@ host = "cloudflare-workers"
 data = "none"
 
 [repo."Julian97.github.io"]
+status = "live"
 tier = "archive"
 license = "keep"
-description = "Thanks for checking out the Best-README-Template. If you have a suggestion"
+description = "Archived: my first photography & design portfolio site (2022–2023)."
+homepage = "https://julian97.thebooleanjulian.dev"
+host = "cloudflare-workers"
+data = "none"
 successor = "thebooleanjulian.github.io"
 wave = 2
 
@@ -209,6 +229,8 @@ host = "cloudflare-workers"
 data = "none"
 
 [repo."license-finder"]
+status = "live"
+host = "cloudflare-workers"
 tier = "product"
 description = "Instantly find the right open-source license — for developers who don't want to read walls of legal text."
 wave = 1
@@ -230,12 +252,15 @@ successor = "luxsync-v3"
 wave = 2
 
 [repo."luxsync-v3"]
+status = "live"
+host = "cloudflare-workers"
 tier = "product"
 venture = "accurova"
 description = "A premium, dependency-free photo gallery that turns any public Google Drive or Dropbox folder into a scrollable, previewable, downloadable client gallery."
 wave = 1
 
 [repo."MacroPad"]
+host = "local"
 tier = "tool"
 description = "AutoHotkey remapper for a 16-key + dual-encoder USB macro pad, with per-device kernel-level input capture."
 wave = 2
@@ -253,7 +278,9 @@ successor = "mikew-gcal-v3"
 wave = 2
 
 [repo."mikew-gcal-v3"]
-tier = "tool"
+notes = "Retired 2026-12-10: down (502) since the Zeabur migration."
+status = "retired"
+tier = "archive"
 description = "Telegram bot that scrapes FattKew / OneBoyBand's NAC busking schedule and posts it to a group chat — automatically or on demand."
 wave = 2
 
@@ -299,6 +326,8 @@ data = "supabase"
 notes = "Live on Workers since 2026-10-27; schema miku_monday via Hyperdrive; uses thebooleanjulian-bot-core."
 
 [repo."miku-ocr"]
+notes = "Port from Zeabur to a Worker decided 2026-12-10 (Zeabur ends 2026-12-31)."
+host = "cloudflare-workers"
 tier = "tool"
 venture = "fan"
 description = "A Telegram bot that reads text out of images — English, Japanese, or Chinese — and hands it back clean and copy-paste-ready, with optional translation between the three."
@@ -311,6 +340,17 @@ venture = "fan"
 description = "A Telegram bot that posts a daily Singlish word at 6am SGT, paired with a fresh Miku-voiced example generated live by Gemini."
 wave = 2
 
+[repo."miku-tts"]
+status = "live"
+tier = "themed"
+venture = "fan"
+description = "Local-first narration studio: write English narration, generate speech with Kokoro on your own GPU, export WAV for video."
+homepage = "https://miku-tts.thebooleanjulian.dev"
+wave = 2
+host = "local"
+data = "none"
+notes = "Desktop app is a local Windows tool (start.bat). The homepage is a browser demo: Worker miku-tts-demo (static assets from web/, wrangler.jsonc there), and the model runs in the visitor's browser. Deployed manually with wrangler because the model parts are not in the repo, so no Workers Builds. Private repo. Never loads or automates the Miku voicebanks."
+
 [repo."miku-watch"]
 status = "live"
 tier = "themed"
@@ -321,38 +361,48 @@ host = "cloudflare-workers"
 data = "none"
 
 [repo."mikuquest"]
+notes = "Port from Zeabur to a Worker decided 2026-12-10 (Zeabur ends 2026-12-31)."
+host = "cloudflare-workers"
 tier = "themed"
 venture = "fan"
 description = "Telegram-native gamified task manager with Helium-3 rewards, streaks & daily debrief — built for solopreneurs juggling too many things at once."
 wave = 2
 
 [repo."minutes-in-seconds"]
+notes = "Runs locally from 2026-12-10: too heavy for Workers; Zeabur copy ends 2026-12-31."
+host = "local"
 tier = "product"
 description = "Speaker-diarized transcription for meetings and lectures — English & Mandarin, built with Whisper + pyannote + FastAPI."
 wave = 1
 
 [repo."monitoring-miku"]
-tier = "tool"
+notes = "Retired 2026-12-10: down (502) since the Zeabur migration."
+status = "retired"
+tier = "archive"
 venture = "fan"
 description = "Fleet operations bot that monitors, debugs, and operates your Zeabur-hosted Telegram bots from a single chat interface."
 wave = 2
 
 [repo."no-safe-orbit"]
+host = "local"
 tier = "themed"
 description = "Back up now** — a dated copy in `backups/` beside the save), **Stats"
 wave = 2
 
 [repo."NumberGuessingGame"]
+host = "local"
 tier = "themed"
 description = "A classic number guessing game in Python — Julian's first program, rebuilt from TI-84 BASIC."
 wave = 2
 
 [repo."pixel-scout"]
+host = "local"
 tier = "product"
 description = "Live screen color picker and magnifier overlay for designers and developers."
 wave = 1
 
 [repo."pixiv-organiser"]
+host = "local"
 tier = "tool"
 description = "Automatically tag your Pixiv bookmarks by category — based on artwork tags and NSFW rating."
 wave = 2
@@ -364,6 +414,8 @@ description = "Point a URL at Probe and get an AI-powered audit covering SEO and
 wave = 1
 
 [repo."qr-forge"]
+status = "live"
+host = "cloudflare-workers"
 tier = "product"
 license = "mit"
 description = "Single-file, browser-based QR code designer — no build step, no backend."
@@ -382,6 +434,7 @@ description = "A visual planning toolkit for turning Google Calendar into an int
 wave = 1
 
 [repo."inner-constellation"]
+status = "not-deployed"
 tier = "product"
 description = "A private, multi-user interview app that builds a personal \"second brain\" document across ten life domains."
 wave = 1
@@ -397,6 +450,15 @@ wave = 1
 host = "cloudflare-workers"
 data = "none"
 
+[repo."sg-satellite-studio"]
+status = "not-deployed"
+tier = "tool"
+description = "Turns an animation into a photomosaic of real, traceable Sentinel-2 satellite imagery of Singapore. First showcase: Bad Apple!!"
+wave = 2
+host = "local"
+data = "none"
+notes = "Created 2026-12-07. Python CLI (Milestones 0-2); web app and hosting decided at Milestone 6."
+
 [repo."snake-game"]
 tier = "external"
 license = "keep"
@@ -405,17 +467,22 @@ wave = 2
 notes = "Fork carrying AGPLv3 + commercial licence — review."
 
 [repo."stream-overlay-studio"]
+status = "not-deployed"
 tier = "product"
 description = "A drag-and-drop stream overlay designer for OBS."
 wave = 1
 
 [repo."Supercalifragilisticex"]
+status = "preview"
+host = "cloudflare-workers"
 tier = "tool"
 venture = "accurova"
 description = "A Telegram bot + FastAPI backend that turns a photo or message into a Google Calendar event — the foundation for Accurova Calendar, a photography business operations system."
 wave = 2
 
 [repo."tg-to-wa"]
+notes = "Runs locally from 2026-12-10: too heavy for Workers; Zeabur copy ends 2026-12-31."
+host = "local"
 tier = "tool"
 description = "Auto-forward posts from a Telegram channel to a WhatsApp group — text, photos, videos, GIFs, audio, documents, stickers, and polls."
 wave = 2
@@ -425,7 +492,16 @@ tier = "tool"
 description = "Opt-in shared building blocks for TheBooleanJulian's Telegram bots — extracted from what the bots actually do, not designed top-down."
 wave = 1
 
+[repo."thebooleanjulian-oracle"]
+status = "live"
+tier = "tool"
+host = "local"
+license = "keep"
+description = "Fleet tracker and cleaner: audit, secrets, drift, MVP triage and hygiene."
+notes = "Private (reports name files that held secrets). Weekly drift report runs in its Actions."
+
 [repo."thebooleanjulian.github.io"]
+status = "live"
 tier = "product"
 description = "Personal landing page and live project showcase for TheBooleanJulian."
 homepage = "https://thebooleanjulian.dev"
@@ -437,6 +513,7 @@ wave = 2
 notes = "Empty repository (no commits). Push a first commit or delete it."
 
 [repo."vaultflow-ingest"]
+host = "local"
 tier = "product"
 venture = "accurova"
 description = "A Windows GUI tool that ingests SD card photos and video into a dated vault — sorted by capture date, deduped, verified, then ready to format."
@@ -455,6 +532,8 @@ tier = "themed"
 venture = "fan"
 description = "MIKU IMAGES KAWAII UPLINK (M.I.K.U.)"
 wave = 2
+host = "cloudflare-workers"
+data = "supabase"
 
 [repo."thebooleanjulian-llm"]
 status = "live"
@@ -487,6 +566,7 @@ notes = "Browser-only demo with mock AI as of README on 2026-12-01."
 wave = 2
 
 [repo."accurova-photobooth"]
+status = "preview"
 tier = "product"
 venture = "accurova"
 description = "Self-service AI photo-booth platform."
@@ -494,10 +574,20 @@ notes = "README: M0 and M1 built; M1 needs validating on iPad."
 wave = 2
 
 [repo."accurova-pixelrelay"]
+status = "not-deployed"
 tier = "product"
 venture = "accurova"
 description = "Group photo edit hand-out by Room PIN, merge, review and export."
 notes = "main had only .gitignore on 2026-12-01; check dev and feature branches."
+wave = 2
+
+[repo."accurova-flow"]
+tier = "product"
+venture = "accurova"
+description = "Local-first photography production pipeline: import, cull, develop, retouch, batch, export, proof and deliver."
+status = "not-deployed"
+host = "local"
+notes = "Started 2026-12-12 as Accurova Studio, renamed 2026-12-13 (that name is reserved for a future physical studio). Local desktop app (Python + local web UI). Phase 0 docs and Phase 1 scaffold in PR #1. Will absorb vaultflow-ingest, exifinator and accurova-photovault-tracker (successor once at parity)."
 wave = 2
 
 [repo."accurova-rhenium"]
@@ -510,51 +600,63 @@ notes = "Formerly TBJ-reels. The website drives a studio running locally."
 wave = 2
 
 [repo."background-be-gone"]
+notes = "Runs locally from 2026-12-10: too heavy for Workers; Zeabur copy ends 2026-12-31."
+host = "local"
 tier = "tool"
 venture = "tbj"
 description = "Background removal web app and Telegram bot sharing one cutout core."
 wave = 2
 
 [repo."bot-core-canary"]
+status = "live"
+host = "cloudflare-workers"
 tier = "tool"
 venture = "tbj"
 description = "Canary service that redeploys first when thebooleanjulian-bot-core changes."
 wave = 2
 
 [repo."card-connect"]
+status = "live"
+host = "cloudflare-workers"
 tier = "tool"
 venture = "tbj"
 description = "Telegram bot that turns a name-card photo into a contact, greeting and follow-up pipeline."
 wave = 2
 
 [repo."claude-ingest"]
+host = "local"
 tier = "tool"
 venture = "tbj"
 description = "Turn a claude.ai data export into project folders and GitHub repos."
 wave = 2
 
 [repo."disk-diff"]
+host = "local"
 tier = "tool"
 venture = "tbj"
 description = "Compare two disks or folders and sync the differences."
 wave = 2
 
 [repo."educare4u-timesheet"]
+status = "not-deployed"
 tier = "tool"
 venture = "tbj"
 description = "Turn a month of Google Calendar lessons into a tutoring-centre timesheet."
 wave = 2
 
 [repo."fishlens"]
+host = "local"
 tier = "tool"
 venture = "tbj"
 description = "Identify fish from photos with Claude vision and log them to a local database."
 wave = 2
 
 [repo."healthy-elf-wealthy-elf"]
+notes = "Ported to a Worker 2026-12-10 (on dev, not deployed); Zeabur ends 2026-12-31."
+host = "cloudflare-workers"
 tier = "tool"
 venture = "tbj"
-description = "Telegram bot that logs health habits and spending from free text, using Claude."
+description = "Telegram bot that logs health habits and spending from free text."
 wave = 2
 
 [repo."infinipixels"]
@@ -565,11 +667,14 @@ status = "live"
 homepage = "https://infinipixels.thebooleanjulian.dev"
 wave = 2
 
-[repo."stark-db"]
+[repo."stark-armoury"]
+status = "live"
 tier = "themed"
 venture = "fan"
-description = "Single-file sci-fi suit archive database page."
+description = "Iron Man MCU suit armoury: one tall wall of every Mark, viewed from a moving platform. Single-file page."
 wave = 2
+host = "cloudflare-workers"
+data = "none"
 
 [repo."tbj-brand"]
 tier = "tool"
@@ -578,10 +683,12 @@ description = "Shared standards, agent instructions, repo registry and sync engi
 wave = 2
 
 [repo."transparent-bg"]
-tier = "tool"
+successor = "background-be-gone"
+status = "retired"
+tier = "archive"
 venture = "tbj"
 description = "Telegram bot that removes image backgrounds."
-notes = "Possible overlap with background-be-gone."
+notes = "Retired 2026-12-10: duplicate of background-be-gone."
 wave = 2
 
 [repo."whatgrantleh"]
@@ -598,6 +705,8 @@ description = "WhatsApp link shortener with custom pre-filled messages."
 wave = 2
 
 [repo."xy-hairclip"]
+status = "preview"
+host = "cloudflare-workers"
 tier = "themed"
 venture = "fan"
 description = "Number board for a limited edition XYMIKU.39 hairclip."

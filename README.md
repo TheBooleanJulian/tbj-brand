@@ -1,3 +1,5 @@
+<p align="center"><img src=".github/assets/hero.png" alt="tbj-brand: One source of truth for every TheBooleanJulian repo, and a bot that keeps them in line" width="100%"></p>
+
 <div align="center">
 
 # tbj-brand
@@ -76,7 +78,7 @@ git -C ~/code/qr-forge diff
 | Start a new repo | Add it to `repos.toml` (tier, venture, wave 2). The next sync onboards it. |
 | Exempt one repo from one check | `skip = ["ui_tokens"]` on its `repos.toml` entry. |
 | Keep a repo's own licence | `license = "keep"` (or `"mit"`) on its entry. |
-| See what has drifted | The Mondays *Drift report* workflow updates the "Weekly drift report" issue; run it any time from Actions. |
+| See what has drifted | The weekly drift report moved to the private [thebooleanjulian-oracle](https://github.com/TheBooleanJulian/thebooleanjulian-oracle) repo (fleet tracking, audits and cleaning). This repo keeps the standards and `repos.toml`, which oracle reads. |
 | Retire a repo | `tier = "archive"`, `successor = "new-repo"`; merge the PR, then archive on GitHub. |
 | Update the GitHub profile | `python -m tbjsync profile` → copy `dist/profile-README.md`. The sync job also refreshes it. |
 

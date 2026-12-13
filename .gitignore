@@ -19,3 +19,5 @@ venv/
 *.db
 dist/
 build/
+# Google Drive / Windows folder metadata, never commit
+desktop.ini

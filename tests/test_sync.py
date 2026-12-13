@@ -59,6 +59,16 @@ def run_fix(ctx):
     return checks.run(ctx, apply=True)
 
 
+def test_license_only_run_keeps_footer_after_rule(tmp_path):
+    # `sync --only license_section` must not delete the rule and footer after the section.
+    ctx = make_repo(tmp_path, {"README.md": LEGACY})
+    checks.run(ctx, apply=True, only=["license_section"])
+    text = (ctx.path / "README.md").read_text()
+    assert "Built by" in text
+    assert text.index("tbj:license:end") < text.index("Built by")
+    assert "\n---\n" in text[text.index("tbj:license:end"):]
+
+
 def test_legacy_footer_is_migrated_once(tmp_path):
     ctx = make_repo(tmp_path, {"README.md": LEGACY, "LICENSE": render.agpl_text()})
     run_fix(ctx)
