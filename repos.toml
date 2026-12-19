@@ -712,3 +712,13 @@ venture = "fan"
 description = "Number board for a limited edition XYMIKU.39 hairclip."
 homepage = "https://xy-hairclip.thebooleanjulian.dev"
 wave = 2
+
+[repo."thebooleanjulian-chronicles"]
+status = "not-deployed"
+tier = "tool"
+venture = "tbj"
+description = "Short stories and reflections by TheBooleanJulian, with a minimal web reader."
+host = "cloudflare-workers"
+data = "none"
+wave = 2
+notes = "Reader (web/) and Worker config merged to dev 2026-12-20. Connect Workers Builds, then set status to live."
