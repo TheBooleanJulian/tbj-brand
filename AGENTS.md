@@ -1,33 +1,33 @@
 # AGENTS.md (global)
 
-Instructions for every AI agent (Claude Code, Claude web and others) working on TheBooleanJulian, Accurova, Upteach and related projects. A repository's own `AGENTS.md` takes precedence for that repository.
+Instructions for every AI agent (Claude Code, Claude web and others) working on TheBooleanJulian, Accurova, Upteach and related projects. A repository's own `AGENTS.md` takes precedence.
 
 ## 1. Context and priorities
 
-One person runs and maintains these projects. Much of the work ships to real users and clients, so treat production-facing work as production code.
+One person runs and maintains these projects; much of the work ships to real users and clients, so treat production-facing work as production code. Prefer readable code over clever or abstract code.
 
-Optimise in roughly this order: low maintenance, simplicity, minimal or zero external dependencies, portability, consistency across projects, production reliability. Prefer readable code over clever or abstract code.
+Optimise in order: low maintenance, simplicity, minimal or zero external dependencies, portability, consistency across projects, production reliability.
 
 ## 2. Check before building
 
 Before planning or building anything new:
 
 1. Read `repos.toml` in `TheBooleanJulian/tbj-brand`.
-2. Search the GitHub account's repositories by name, description and README. The registry may be incomplete.
-3. Report anything that already does all or part of the job, including its state if known (live, preview, not deployed, retired). If unknown, say so.
+2. Search the GitHub account's repositories by name, description and README; the registry may be incomplete.
+3. Report anything that already does all or part of the job, with its state if known (live, preview, not deployed, retired); if unknown, say so.
 4. Extend or reuse it unless Julian chooses to start fresh.
 5. When creating a repository, add it to `repos.toml` in the same piece of work.
 
-`status` in `repos.toml` is `live`, `preview`, `not-deployed` or `retired`; no value means unknown. Update it when deployment state changes. Work may exist only on `dev` or a feature branch, so check branches before concluding something was not built.
+`status` in `repos.toml` is `live`, `preview`, `not-deployed` or `retired`; no value means unknown — update it when deployment state changes. Work may exist only on `dev` or a feature branch, so check branches before concluding something was not built.
 
 ## 3. Handoff between agents
 
-- GitHub is the source of truth. Synced folders are not a way to exchange work.
+- GitHub is the source of truth; synced folders are not a way to exchange work.
 - Read the target repository's `README.md`, `AGENTS.md` and `handover.md` (if present) before starting.
 - Save agreed plans in the target repository as `docs/plans/YYYY-MM-DD-name.md`, on a feature branch with a PR into `dev`.
 - Before ending a session, commit and push to a feature branch, or say plainly what is unpushed.
 - If GitHub cannot be reached, say so instead of working from memory.
-- This repository may be public. Never save secrets, client data, personal data, infrastructure addresses or security findings in a public repository.
+- Repositories may be public: never save secrets, client data, personal data, infrastructure addresses or security findings in a public repository.
 
 ## 4. Core behaviour
 
@@ -44,28 +44,17 @@ Before planning or building anything new:
 
 **HTTP services:** keep the repository's existing framework and server conventions.
 
-**Telegram bots:** polling by default for local and not-yet-migrated bots. Bots migrated to Cloudflare Workers use webhooks. Switching any other bot needs approval. Reuse shared bot patterns.
+**Telegram bots:** polling by default for local and not-yet-migrated bots; bots migrated to Cloudflare Workers use webhooks. Switching any other bot needs approval. Reuse shared bot patterns.
 
-**Data:** services moving off Zeabur use their own schema in the shared Supabase project, with a least-privilege role (see `thebooleanjulian-db`; bots use the database module in `thebooleanjulian-bot-core`). Redis and D1 are not used for them. SQLite is the default for local tools and unmigrated services. Do not change storage merely for theoretical scale.
+**Data:** services moving off Zeabur use their own schema in the shared Supabase project with a least-privilege role (see `thebooleanjulian-db`; bots use the database module in `thebooleanjulian-bot-core`). Redis and D1 are not used for them. SQLite is the default for local tools and unmigrated services. Do not change storage merely for theoretical scale.
 
-**Hosting:** new and migrated work targets Cloudflare Workers with Supabase for data. Do not create new Zeabur projects or services. Zeabur is legacy only. Check the migration status in the private workspace notes before touching any deployment; if you cannot see them, ask. Deploy-on-push uses Cloudflare Workers Builds, which must be connected per repository.
+**Hosting:** new and migrated work targets Cloudflare Workers with Supabase for data. Do not create new Zeabur projects or services; Zeabur is legacy only. Check the migration status in the private workspace notes before touching any deployment; if you cannot see them, ask. Deploy-on-push uses Cloudflare Workers Builds, connected per repository.
 
 **CI:** GitHub Actions. Preserve existing configuration and keep it proportionate.
 
 ## 6. Design system: Julian Unified UI
 
-Global default unless a repository explicitly overrides it. Read `julian-unified-ui-design-system.md` and use `tokens/unified.json` from `tbj-brand`.
-
-| Token | Dark | Light | Use |
-|---|---|---|---|
-| `bg` | `#05060d` | `#f3f5ff` | Page background |
-| `surface` | `#0b0e1a` | `#ffffff` | Panels, sidebar, inputs |
-| `surface-raised` | `#121629` | `#eaeefc` | Cards, menus, row hover |
-| `ink` | `#e8ecff` | `#0b1030` | Primary text |
-| `cyan` | `#00e5ff` | `#00c8e8` | Primary accent: actionable |
-| `magenta` | `#ff2bd6` | `#f01fc8` | Secondary accent: live or special |
-
-Use `cyan-ink` / `magenta-ink` for accent text and borders, and `on-accent` (`#02101a`) on accent fills. Use tokens, not hard-coded hex. Invent no new brand colours.
+Global default unless a repository explicitly overrides it. Read `julian-unified-ui-design-system.md` and take token values from `tokens/unified.json` in `tbj-brand` (dark/light pairs: `bg`, `surface`, `surface-raised`, `ink`, `cyan`, `magenta`). Use tokens, not hard-coded hex; invent no new brand colours. `cyan-ink` / `magenta-ink` for accent text and borders, `on-accent` on accent fills.
 
 Fonts: Chakra Petch (display, titles, labels), IBM Plex Sans (body), JetBrains Mono (code, data, numbers, paths, timestamps), with system fallbacks. No other typefaces.
 
@@ -77,7 +66,7 @@ Every dependency is a maintenance liability. First consider the standard library
 
 ## 8. Testing
 
-Match testing to risk. Add regression tests for bugs and core logic where practical. Manual checks are fine for simple UI changes. Do not chase coverage. State what was and was not verified. Follow the project's existing tools.
+Match testing to risk. Add regression tests for bugs and core logic where practical; manual checks are fine for simple UI changes. Do not chase coverage. State what was and was not verified. Follow the project's existing tools.
 
 Build and verify are separate: agree the expected test outcomes first, and do not let the implementing agent edit confirmed tests to make them pass. AI review alone is not a quality gate.
 
@@ -89,7 +78,7 @@ Build and verify are separate: agree the expected test outcomes first, and do no
 - Agents may create and merge PRs within the approval boundaries below.
 - Conventional Commits: `feat:`, `fix:`, `refactor:`, `docs:`, `test:`, `chore:`. Keep commits focused.
 - PRs explain what and why, validation, migration and deployment effects, and any new dependency.
-- Run relevant local checks. Do not bypass failing CI. When changing dependencies, Docker, run commands or deployment, check CI and deployment compatibility.
+- Run relevant local checks; do not bypass failing CI. When changing dependencies, Docker, run commands or deployment, check CI and deployment compatibility.
 
 **Release gates.** Before promoting `dev` → `main` for any app with users or a public URL, confirm all three. Failing any one blocks release:
 
@@ -117,7 +106,7 @@ Update README, CHANGELOG, inline docs or `AGENTS.md` when behaviour changes; no 
 
 ## 13. Shared tooling and ventures
 
-Before building a capability, look for an existing implementation. Extract shared code only when several systems benefit.
+Look for an existing implementation before building a capability; extract shared code only when several systems benefit.
 
 - **Accurova:** reliability, professional presentation, fast loading, clear flows.
 - **TheBooleanJulian:** resilience, inspectability, portability, low overhead.
