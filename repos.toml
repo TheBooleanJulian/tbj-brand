@@ -714,12 +714,12 @@ homepage = "https://xy-hairclip.thebooleanjulian.dev"
 wave = 2
 
 [repo."thebooleanjulian-chronicles"]
-status = "not-deployed"
+status = "live"
 tier = "tool"
 venture = "tbj"
 description = "Short stories and reflections by TheBooleanJulian, with a minimal web reader."
 homepage = "https://chronicles.thebooleanjulian.dev"
 host = "cloudflare-workers"
-data = "none"
+data = "supabase"
 wave = 2
-notes = "Reader (web/) and Worker config merged to dev 2026-12-20. Connect Workers Builds, then set status to live."
+notes = "Live on Workers Builds from main. worker.js adds a per-story read counter in schema thebooleanjulian_chronicles (thebooleanjulian-db #22); counter off until the Hyperdrive id is added to wrangler.jsonc."
