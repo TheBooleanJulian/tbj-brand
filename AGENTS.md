@@ -79,6 +79,8 @@ Every dependency is a maintenance liability. First consider the standard library
 
 Match testing to risk. Add regression tests for bugs and core logic where practical. Manual checks are fine for simple UI changes. Do not chase coverage. State what was and was not verified. Follow the project's existing tools.
 
+Build and verify are separate: agree the expected test outcomes first, and do not let the implementing agent edit confirmed tests to make them pass. AI review alone is not a quality gate.
+
 ## 9. Git workflow
 
 `feature/*` → `dev` → PR → `main` (production).
@@ -88,6 +90,18 @@ Match testing to risk. Add regression tests for bugs and core logic where practi
 - Conventional Commits: `feat:`, `fix:`, `refactor:`, `docs:`, `test:`, `chore:`. Keep commits focused.
 - PRs explain what and why, validation, migration and deployment effects, and any new dependency.
 - Run relevant local checks. Do not bypass failing CI. When changing dependencies, Docker, run commands or deployment, check CI and deployment compatibility.
+
+**Release gates.** Before promoting `dev` → `main` for any app with users or a public URL, confirm all three. Failing any one blocks release:
+
+1. Authentication and authorisation are implemented on every non-public route.
+2. Data is isolated per user or tenant (for Supabase: the schema's role and policies, not just the UI).
+3. Nothing is publicly exposed unintentionally (routes, buckets, debug endpoints, secrets in client code).
+
+State in the PR how each was checked.
+
+**Repeated failure.** If the same approach fails twice, do not add emphasis and retry in the same session. Rewind, or start a fresh session with what was learned.
+
+**Enforcement.** Rules in this file are context, not guarantees. Anything that must never happen (push to `main`, destructive SQL, reading secrets) is enforced by permissions, sandboxing or hooks, not by this file alone.
 
 ## 10. Secrets and sensitive data
 
