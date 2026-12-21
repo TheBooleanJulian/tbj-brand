@@ -459,6 +459,15 @@ host = "local"
 data = "none"
 notes = "Created 2026-12-07. Python CLI (Milestones 0-2); web app and hosting decided at Milestone 6."
 
+[repo."sg-observatory"]
+status = "not-deployed"
+tier = "themed"
+description = "Real-time 2.5D environmental digital twin of Singapore (weather, flooding, heat, air quality) on open data."
+wave = 2
+host = "cloudflare-workers"
+data = "supabase"
+notes = "Created 2026-12-21. Phase 0+1 (map foundation) in PR #1. Hono Worker + Supabase schema sg_observatory planned; own light/teal palette from the spec, so UI exempt."
+
 [repo."snake-game"]
 tier = "external"
 license = "keep"
