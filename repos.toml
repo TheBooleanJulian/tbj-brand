@@ -738,12 +738,12 @@ host = "local"
 data = "none"
 
 [repo."wingmates"]
-status = "not-deployed"
+status = "preview"
 tier = "themed"
 venture = "tbj"
-description = "Aeroplane Chess with plush toys on a tabletop. Browser game in development."
+description = "Aeroplane Chess with plush toys on a tabletop. Browser game with bots and online rooms."
 wave = 2
-host = "local"
+host = "cloudflare-workers"
 data = "none"
 
 [repo."shin-sekai"]
