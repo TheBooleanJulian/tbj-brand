@@ -539,6 +539,16 @@ tier = "tool"
 description = "Auto-forward posts from a Telegram channel to a WhatsApp group — text, photos, videos, GIFs, audio, documents, stickers, and polls."
 wave = 2
 
+[repo."thebooleanjulian-404"]
+status = "live"
+tier = "tool"
+venture = "tbj"
+description = "Fallback 404 page for unused thebooleanjulian.dev and accurova.com subdomains."
+wave = 2
+host = "cloudflare-workers"
+data = "none"
+notes = "Holds the wildcard routes for both zones and relies on their wildcard AAAA 100:: DNS records. Never add another wildcard route."
+
 [repo."thebooleanjulian-bot-core"]
 tier = "tool"
 description = "Opt-in shared building blocks for TheBooleanJulian's Telegram bots — extracted from what the bots actually do, not designed top-down."
