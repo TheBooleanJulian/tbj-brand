@@ -737,6 +737,15 @@ wave = 2
 host = "local"
 data = "none"
 
+[repo."wingmates"]
+status = "not-deployed"
+tier = "themed"
+venture = "tbj"
+description = "Aeroplane Chess with plush toys on a tabletop. Browser game in development."
+wave = 2
+host = "local"
+data = "none"
+
 [repo."shin-sekai"]
 status = "not-deployed"
 tier = "themed"
