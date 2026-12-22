@@ -531,6 +531,14 @@ tier = "tool"
 wave = 2
 notes = "Empty repository (no commits). Push a first commit or delete it."
 
+[repo."universal-zoom"]
+status = "not-deployed"
+tier = "tool"
+venture = "tbj"
+description = "Interactive zoom from the Planck length to the observable universe, with a true-scale dive into a computer chip."
+wave = 2
+data = "none"
+
 [repo."vaultflow-ingest"]
 host = "local"
 tier = "product"
