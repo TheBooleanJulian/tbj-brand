@@ -728,6 +728,24 @@ wave = 2
 host = "cloudflare-workers"
 data = "none"
 
+[repo."straits-run"]
+status = "not-deployed"
+tier = "themed"
+venture = "tbj"
+description = "Browser driving game on Singapore's expressways, built with Three.js. Early prototype."
+wave = 2
+host = "local"
+data = "none"
+
+[repo."shin-sekai"]
+status = "not-deployed"
+tier = "themed"
+venture = "tbj"
+description = "Browser-based third-person exploration game set in a fictional Singapore heartland town. Pre-production."
+wave = 2
+host = "local"
+data = "none"
+
 [repo."tbj-brand"]
 tier = "tool"
 venture = "tbj"
