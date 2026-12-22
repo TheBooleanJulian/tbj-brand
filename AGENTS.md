@@ -115,6 +115,14 @@ Treat changes as potentially destructive. Prefer additive, reversible, explicit 
 
 Update README, CHANGELOG, inline docs or `AGENTS.md` when behaviour changes; no ceremonial docs. Deliver complete files or diffs without placeholders. Preserve backwards compatibility where practical and state material assumptions.
 
+**README screenshots:** every repository, existing or new, whose app has something to see (web, desktop, game, or bot chat) shows it in the README's `Screenshots` section. Forks and archived repositories are exempt.
+
+- Use at least one real, current screenshot of the main screen. Add a short GIF where motion or a workflow explains the app better.
+- New repositories: include it before the first release. Existing repositories without one: add it the next time you work there.
+- Replace images when the interface changes noticeably.
+- Store them in the repository (`docs/screenshots/` unless it already has a place), with relative links and alt text. Keep files small, GIFs ideally under 5 MB.
+- Use demo data only: no client or personal data, secrets or private addresses in the image.
+
 ## 13. Shared tooling and ventures
 
 Look for an existing implementation before building a capability; extract shared code only when several systems benefit.
