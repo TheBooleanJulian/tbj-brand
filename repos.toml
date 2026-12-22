@@ -759,12 +759,13 @@ host = "cloudflare-workers"
 data = "none"
 
 [repo."straits-run"]
-status = "not-deployed"
+status = "live"
+homepage = "https://straits-run.thebooleanjulian.dev"
 tier = "themed"
 venture = "tbj"
 description = "Browser driving game on Singapore's expressways, built with Three.js. Early prototype."
 wave = 2
-host = "local"
+host = "cloudflare-workers"
 data = "none"
 
 [repo."shin-sekai"]
