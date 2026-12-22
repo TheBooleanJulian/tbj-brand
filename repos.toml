@@ -81,6 +81,16 @@ venture = "accurova"
 description = "Photoshoot processing tracker for photography & videography, backed by a Google Sheet your scan script already writes to."
 wave = 1
 
+[repo."ai-for-and-against"]
+status = "live"
+tier = "product"
+venture = "tbj"
+description = "Research-backed casebook on AI and generative AI: the strongest evidence-graded arguments for and against."
+homepage = "https://ai-for-and-against.thebooleanjulian.dev"
+wave = 2
+host = "cloudflare-workers"
+data = "none"
+
 [repo."anydesk-reset"]
 host = "local"
 tier = "tool"
