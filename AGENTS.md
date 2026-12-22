@@ -60,6 +60,8 @@ Fonts: Chakra Petch (display, titles, labels), IBM Plex Sans (body), JetBrains M
 
 Dark is the default; light mode keeps the same layout (`data-theme`, following `prefers-color-scheme` first). Contrast 4.5:1 for text and 3:1 for meaningful borders. One magenta element per region. The cyan to magenta gradient is only for the tab underline, progress, brand mark and one hero hairline. Functional layouts over decoration; no generic framework styling that conflicts. Legacy teal/gold (`tokens/legacy.json`) is only for unmigrated apps.
 
+**App footer:** every new project with a user interface shows the footer text "Built by TheBooleanJulian". README footers are separate: `tbjsync` manages them from `brand.toml`.
+
 ## 7. Dependencies
 
 Every dependency is a maintenance liability. First consider the standard library, browser APIs, existing dependencies or a small local implementation. Justify any significant new dependency, service or infrastructure component.
@@ -86,7 +88,7 @@ Build and verify are separate: agree the expected test outcomes first, and do no
 2. Data is isolated per user or tenant (for Supabase: the schema's role and policies, not just the UI).
 3. Nothing is publicly exposed unintentionally (routes, buckets, debug endpoints, secrets in client code).
 
-State in the PR how each was checked.
+Use the access checks in section 10, and state in the PR how each was checked.
 
 **Repeated failure.** If the same approach fails twice, do not add emphasis and retry in the same session. Rewind, or start a fresh session with what was learned.
 
@@ -95,6 +97,15 @@ State in the PR how each was checked.
 ## 10. Secrets and sensitive data
 
 Never commit or hardcode keys, tokens, passwords, private keys, credentials, production databases or sensitive data. Use environment variables or `.env` locally and the platform's secret store in production. Never expose secrets in browser code. Document variables in `.env.example`. Check before committing.
+
+**Access checks.** AI-built apps often miss these, so check them first, while building and again before release:
+
+1. **Cross-user access:** can user A see or change user B's data just by changing an ID in the request? Test with two accounts.
+2. **Exposed keys:** are any API keys in the frontend code, the built bundle or the git repository, including its history?
+3. **Database rules:** are the access rules (for Supabase: row-level security and role grants) actually switched on, not just written?
+4. **Server-side permissions:** does the server check permissions on every request, or does the UI only hide the button? Call the endpoint directly to find out.
+
+Run security tests only on Julian's own apps or practice labs. Never scan or probe anyone else's site without permission; it can be an offence under Singapore's Computer Misuse Act.
 
 ## 11. Database safety
 
