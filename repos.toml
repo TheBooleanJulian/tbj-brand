@@ -544,6 +544,16 @@ tier = "tool"
 description = "Opt-in shared building blocks for TheBooleanJulian's Telegram bots — extracted from what the bots actually do, not designed top-down."
 wave = 1
 
+[repo."thebooleanjulian-media-kit"]
+status = "live"
+tier = "product"
+venture = "tbj"
+description = "TheBooleanJulian logos and text for partners to download."
+homepage = "https://media-kit.thebooleanjulian.dev"
+wave = 1
+host = "cloudflare-workers"
+data = "none"
+
 [repo."thebooleanjulian-oracle"]
 status = "live"
 tier = "tool"
