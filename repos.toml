@@ -148,8 +148,13 @@ description = "A lightweight local desktop tool for reading *and* batch-editing 
 wave = 1
 
 [repo."followtrain"]
+status = "live"
 tier = "archive"
 description = "Social following made easy — a platform for managing and growing your social presence."
+homepage = "https://followtrain-v1.thebooleanjulian.dev"
+host = "cloudflare-workers"
+data = "none"
+notes = "Archived 2026-12-22 with a static demo (sample data, no backend)."
 successor = "followtrain-v2"
 wave = 2
 
@@ -246,18 +251,26 @@ description = "Instantly find the right open-source license — for developers w
 wave = 1
 
 [repo."luxsync"]
+status = "live"
 tier = "archive"
 venture = "accurova"
 description = "LuxSync is a secure photo gallery platform that seamlessly integrates Backblaze B2 storage with Supabase database management. It provides a password-protected a"
+homepage = "https://luxsync-v1.thebooleanjulian.dev"
+host = "cloudflare-workers"
+data = "none"
+notes = "Archived 2026-12-22 with a static demo (sample data, no backend)."
 successor = "luxsync-v3"
 wave = 2
 
 [repo."luxsync-v2"]
-status = "retired"
+status = "live"
 tier = "archive"
-notes = "Retired 2026-10-26, not migrated off Zeabur (superseded by luxsync-v3)."
 venture = "accurova"
 description = "A dark-themed React photo gallery with an editable bento grid, drag-and-drop reordering, and one-click static export."
+homepage = "https://luxsync-v2.thebooleanjulian.dev"
+host = "cloudflare-workers"
+data = "none"
+notes = "Archived 2026-12-22 with a static demo (sample data, no backend)."
 successor = "luxsync-v3"
 wave = 2
 
@@ -276,14 +289,24 @@ description = "AutoHotkey remapper for a 16-key + dual-encoder USB macro pad, wi
 wave = 2
 
 [repo."mikew-gcal-v1"]
+status = "live"
 tier = "archive"
 description = "Automatically scrapes Mikew's busking schedule and syncs it to Google Calendar with Telegram notifications."
+homepage = "https://mikew-gcal-v1.thebooleanjulian.dev"
+host = "cloudflare-workers"
+data = "none"
+notes = "Archived 2026-12-22 with a static demo (sample data, no backend)."
 successor = "mikew-gcal-v3"
 wave = 2
 
 [repo."mikew-gcal-v2"]
+status = "live"
 tier = "archive"
 description = "Scrapes a busker's performance schedule daily and syncs it automatically to Google Calendar."
+homepage = "https://mikew-gcal-v2.thebooleanjulian.dev"
+host = "cloudflare-workers"
+data = "none"
+notes = "Archived 2026-12-22 with a static demo (sample data, no backend)."
 successor = "mikew-gcal-v3"
 wave = 2
 
