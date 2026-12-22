@@ -47,6 +47,16 @@ host = "cloudflare-workers"
 data = "supabase"
 homepage = "https://loyalty.accurova.com"
 
+[repo."accurova-media-kit"]
+status = "live"
+tier = "product"
+venture = "accurova"
+description = "Accurova logos and company text for partners to download."
+homepage = "https://media-kit.accurova.com"
+wave = 1
+host = "cloudflare-workers"
+data = "none"
+
 [repo."accurova-payment"]
 status = "live"
 tier = "product"
