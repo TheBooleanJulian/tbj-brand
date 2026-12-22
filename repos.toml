@@ -503,13 +503,13 @@ data = "none"
 notes = "Created 2026-12-07. Python CLI (Milestones 0-2); web app and hosting decided at Milestone 6."
 
 [repo."sg-observatory"]
-status = "not-deployed"
+status = "live"
 tier = "themed"
 description = "Real-time 2.5D environmental digital twin of Singapore (weather, flooding, heat, air quality) on open data."
 wave = 2
 host = "cloudflare-workers"
 data = "supabase"
-notes = "Created 2026-12-21. Phase 0+1 (map foundation) in PR #1. Hono Worker + Supabase schema sg_observatory planned; own light/teal palette from the spec, so UI exempt."
+notes = "Live at sg-observatory.thebooleanjulian.dev via Workers Builds on main. Julian Unified UI since 0.2.0 (2026-12-23). Phases 0-4 of 6 built."
 
 [repo."snake-game"]
 tier = "external"
