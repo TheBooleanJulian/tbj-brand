@@ -81,6 +81,16 @@ venture = "accurova"
 description = "Photoshoot processing tracker for photography & videography, backed by a Google Sheet your scan script already writes to."
 wave = 1
 
+[repo."ai-for-and-against"]
+status = "live"
+tier = "product"
+venture = "tbj"
+description = "Research-backed casebook on AI and generative AI: the strongest evidence-graded arguments for and against."
+homepage = "https://ai-for-and-against.thebooleanjulian.dev"
+wave = 2
+host = "cloudflare-workers"
+data = "none"
+
 [repo."anydesk-reset"]
 host = "local"
 tier = "tool"
@@ -458,6 +468,15 @@ wave = 2
 host = "local"
 data = "none"
 notes = "Created 2026-12-07. Python CLI (Milestones 0-2); web app and hosting decided at Milestone 6."
+
+[repo."sg-observatory"]
+status = "not-deployed"
+tier = "themed"
+description = "Real-time 2.5D environmental digital twin of Singapore (weather, flooding, heat, air quality) on open data."
+wave = 2
+host = "cloudflare-workers"
+data = "supabase"
+notes = "Created 2026-12-21. Phase 0+1 (map foundation) in PR #1. Hono Worker + Supabase schema sg_observatory planned; own light/teal palette from the spec, so UI exempt."
 
 [repo."snake-game"]
 tier = "external"
