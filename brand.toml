@@ -23,7 +23,7 @@ domain  = "thebooleanjulian.dev"
 site    = "https://thebooleanjulian.dev"
 github  = "https://github.com/TheBooleanJulian"
 owner   = "TheBooleanJulian"
-tagline = "Python-first software and automation, built in Singapore."
+tagline = "Engineering ideas into software, systems and experiences."
 
 [palette]
 # Which token set README badges and generated theme files use.
