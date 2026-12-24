@@ -62,6 +62,8 @@ Dark is the default; light mode keeps the same layout (`data-theme`, following `
 
 **App footer:** every new project with a user interface shows the footer text "Built by TheBooleanJulian". README footers are separate: `tbjsync` manages them from `brand.toml`.
 
+**Game startup splash:** every TheBooleanJulian game, current and new, opens with the shared animated logo and jingle, then fades into its main menu. Before building or changing a game, read `splash/README.md` in `TheBooleanJulian/thebooleanjulian-games` and copy the files from its `splash/dist/`. Do not make another splash or edit the copies.
+
 ## 7. Dependencies
 
 Every dependency is a maintenance liability. First consider the standard library, browser APIs, existing dependencies or a small local implementation. Justify any significant new dependency, service or infrastructure component.
