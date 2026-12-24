@@ -823,3 +823,13 @@ venture = "accurova"
 description = "Accurova-branded 3D model of a full-frame DSLR with a 24-70mm f/2.8 zoom, built in code with Blender, for games and product visuals."
 wave = 2
 notes = "Created 2026-12-23. Private. GLB/glTF/OBJ/FBX are committed build outputs from source/build_camera.py; nothing to deploy."
+
+[repo."thebooleanjulian-games"]
+status = "live"
+tier = "tool"
+venture = "tbj"
+description = "Hub for TheBooleanJulian's playable games."
+wave = 2
+host = "cloudflare-workers"
+data = "none"
+homepage = "https://games.thebooleanjulian.dev"
