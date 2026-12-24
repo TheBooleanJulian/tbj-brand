@@ -825,10 +825,11 @@ wave = 2
 notes = "Created 2026-12-23. Private. GLB/glTF/OBJ/FBX are committed build outputs from source/build_camera.py; nothing to deploy."
 
 [repo."thebooleanjulian-games"]
-status = "preview"
+status = "live"
 tier = "tool"
 venture = "tbj"
 description = "Hub for TheBooleanJulian's playable games."
 wave = 2
 host = "cloudflare-workers"
 data = "none"
+homepage = "https://games.thebooleanjulian.dev"
