@@ -12,7 +12,7 @@ Optimise in order: low maintenance, simplicity, minimal or zero external depende
 
 Before planning or building anything new:
 
-1. Read `repos.toml` in `TheBooleanJulian/tbj-brand`.
+1. Read `repos.toml` in `TheBooleanJulian/thebooleanjulian-brand`.
 2. Search the GitHub account's repositories by name, description and README; the registry may be incomplete.
 3. Report anything that already does all or part of the job, with its state if known (live, preview, not deployed, retired); if unknown, say so.
 4. Extend or reuse it unless Julian chooses to start fresh.
@@ -54,7 +54,7 @@ Before planning or building anything new:
 
 ## 6. Design system: Julian Unified UI
 
-Global default unless a repository explicitly overrides it. Read `julian-unified-ui-design-system.md` and take token values from `tokens/unified.json` in `tbj-brand` (dark/light pairs: `bg`, `surface`, `surface-raised`, `ink`, `cyan`, `magenta`). Use tokens, not hard-coded hex; invent no new brand colours. `cyan-ink` / `magenta-ink` for accent text and borders, `on-accent` on accent fills.
+Global default unless a repository explicitly overrides it. Read `julian-unified-ui-design-system.md` and take token values from `tokens/unified.json` in `thebooleanjulian-brand` (dark/light pairs: `bg`, `surface`, `surface-raised`, `ink`, `cyan`, `magenta`). Use tokens, not hard-coded hex; invent no new brand colours. `cyan-ink` / `magenta-ink` for accent text and borders, `on-accent` on accent fills.
 
 Fonts: Chakra Petch (display, titles, labels), IBM Plex Sans (body), JetBrains Mono (code, data, numbers, paths, timestamps), with system fallbacks. No other typefaces.
 

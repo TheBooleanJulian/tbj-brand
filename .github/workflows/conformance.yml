@@ -7,7 +7,7 @@ on:
   workflow_call:
     inputs:
       brand-ref:
-        description: tbj-brand ref to check against
+        description: thebooleanjulian-brand ref to check against
         type: string
         default: v1
 
@@ -20,14 +20,14 @@ jobs:
           path: ${{ github.event.repository.name }}
       - uses: actions/checkout@v4
         with:
-          repository: TheBooleanJulian/tbj-brand
+          repository: TheBooleanJulian/thebooleanjulian-brand
           ref: ${{ inputs.brand-ref }}
-          path: .tbj-brand
+          path: .thebooleanjulian-brand
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Check standards
-        working-directory: .tbj-brand
+        working-directory: .thebooleanjulian-brand
         env:
           TBJ_DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: python -m tbjsync audit --repo "$GITHUB_WORKSPACE/${{ github.event.repository.name }}"

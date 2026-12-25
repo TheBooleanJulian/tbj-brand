@@ -1,6 +1,6 @@
 # Commercial Licensing
 
-tbj-brand is dual licensed. The code in this repository is available under the [GNU Affero General Public License v3 (AGPLv3)](LICENSE), free of charge, for anyone willing to comply with its terms.
+thebooleanjulian-brand is dual licensed. The code in this repository is available under the [GNU Affero General Public License v3 (AGPLv3)](LICENSE), free of charge, for anyone willing to comply with its terms.
 
 If your organisation wants to:
 
@@ -13,7 +13,7 @@ a separate commercial licence is available from the copyright holder, Julian Che
 
 ## How it works
 
-1. Open an issue on [github.com/TheBooleanJulian/tbj-brand](https://github.com/TheBooleanJulian/tbj-brand/issues) describing your intended use, or get in touch via [https://thebooleanjulian.dev](https://thebooleanjulian.dev).
+1. Open an issue on [github.com/TheBooleanJulian/thebooleanjulian-brand](https://github.com/TheBooleanJulian/thebooleanjulian-brand/issues) describing your intended use, or get in touch via [https://thebooleanjulian.dev](https://thebooleanjulian.dev).
 2. Terms and fees are agreed per organisation, since usage ranges from embedding a small feature to reselling as part of a product.
 3. Once agreed, you receive a signed agreement covering your specific rights.
 

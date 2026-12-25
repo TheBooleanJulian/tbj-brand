@@ -1,4 +1,4 @@
-# Seeded by tbj-brand (only written when a repo has no .gitignore).
+# Seeded by thebooleanjulian-brand (only written when a repo has no .gitignore).
 .env
 .env.*
 !.env.example

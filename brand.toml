@@ -1,5 +1,5 @@
 # ─────────────────────────────────────────────────────────────────────────────
-# tbj-brand — the single source of truth for every TheBooleanJulian repo.
+# thebooleanjulian-brand — the single source of truth for every TheBooleanJulian repo.
 # Change something here, push to main, and the sync workflow opens a PR on
 # every repo that drifts from it. Nothing in individual repos should restate
 # these values by hand.

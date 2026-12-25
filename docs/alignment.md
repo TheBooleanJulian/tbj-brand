@@ -1,6 +1,6 @@
 # Alignment register
 
-The human-judgement half of tbj-brand. `tbjsync audit` finds drift it can measure; this file records
+The human-judgement half of thebooleanjulian-brand. `tbjsync audit` finds drift it can measure; this file records
 the off-cases that need a decision, and what each one should become. Started during the Zeabur
 shutdown migration (Oct 2026); migration progress itself lives in `../zeabur-migration/progress.md`.
 

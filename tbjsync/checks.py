@@ -434,7 +434,7 @@ def c_ui_tokens(ctx, ws):
             s = p.read_text(errors="ignore")
         except OSError:
             continue
-        if "tbj-brand" in s or "brand/tokens.css" in s:
+        if "thebooleanjulian-brand" in s or "tbj-brand" in s or "brand/tokens.css" in s:  # files generated before the rename say tbj-brand
             uses_tokens = True
         off_hex |= {h.upper() for h in HEX.findall(s)} - brand_hex - {"#FFFFFF", "#000000"}
         for a, b in FONT.findall(s):

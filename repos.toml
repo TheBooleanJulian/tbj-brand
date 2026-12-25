@@ -777,11 +777,20 @@ wave = 2
 host = "local"
 data = "none"
 
-[repo."tbj-brand"]
+[repo."thebooleanjulian-brand"]
 tier = "tool"
+notes = "Renamed from tbj-brand on 2026-12-25."
 venture = "tbj"
 description = "Shared standards, agent instructions, repo registry and sync engine."
 wave = 2
+
+[repo."thebooleanjulian-world"]
+status = "not-deployed"
+tier = "tool"
+venture = "tbj"
+description = "The shared Singapore world for TheBooleanJulian's games: roads, streets and the built map, car physics, traffic, sky and sound. Used by Straits Run and Shin Sekai."
+wave = 2
+notes = "Created 2026-12-25 as tbj-world and renamed the same day, from straits-run's engine and map (Julian chose a shared package). A library, not deployed on its own. Private until Julian makes it public; the games' builds and the map's ODbL terms need it public."
 
 [repo."transparent-bg"]
 successor = "background-be-gone"
