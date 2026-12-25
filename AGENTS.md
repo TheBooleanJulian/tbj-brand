@@ -12,7 +12,7 @@ Optimise in order: low maintenance, simplicity, minimal or zero external depende
 
 Before planning or building anything new:
 
-1. Read `repos.toml` in `TheBooleanJulian/tbj-brand`.
+1. Read `repos.toml` in `TheBooleanJulian/thebooleanjulian-brand`.
 2. Search the GitHub account's repositories by name, description and README; the registry may be incomplete.
 3. Report anything that already does all or part of the job, with its state if known (live, preview, not deployed, retired); if unknown, say so.
 4. Extend or reuse it unless Julian chooses to start fresh.
@@ -54,11 +54,13 @@ Before planning or building anything new:
 
 ## 6. Design system: Julian Unified UI
 
-Global default unless a repository explicitly overrides it. Read `julian-unified-ui-design-system.md` and take token values from `tokens/unified.json` in `tbj-brand` (dark/light pairs: `bg`, `surface`, `surface-raised`, `ink`, `cyan`, `magenta`). Use tokens, not hard-coded hex; invent no new brand colours. `cyan-ink` / `magenta-ink` for accent text and borders, `on-accent` on accent fills.
+Global default unless a repository explicitly overrides it. Read `julian-unified-ui-design-system.md` and take token values from `tokens/unified.json` in `thebooleanjulian-brand` (dark/light pairs: `bg`, `surface`, `surface-raised`, `ink`, `cyan`, `magenta`). Use tokens, not hard-coded hex; invent no new brand colours. `cyan-ink` / `magenta-ink` for accent text and borders, `on-accent` on accent fills.
 
 Fonts: Chakra Petch (display, titles, labels), IBM Plex Sans (body), JetBrains Mono (code, data, numbers, paths, timestamps), with system fallbacks. No other typefaces.
 
 Dark is the default; light mode keeps the same layout (`data-theme`, following `prefers-color-scheme` first). Contrast 4.5:1 for text and 3:1 for meaningful borders. One magenta element per region. The cyan to magenta gradient is only for the tab underline, progress, brand mark and one hero hairline. Functional layouts over decoration; no generic framework styling that conflicts. Legacy teal/gold (`tokens/legacy.json`) is only for unmigrated apps.
+
+**App footer:** every new project with a user interface shows the footer text "Built by TheBooleanJulian". README footers are separate: `tbjsync` manages them from `brand.toml`.
 
 ## 7. Dependencies
 
@@ -86,7 +88,7 @@ Build and verify are separate: agree the expected test outcomes first, and do no
 2. Data is isolated per user or tenant (for Supabase: the schema's role and policies, not just the UI).
 3. Nothing is publicly exposed unintentionally (routes, buckets, debug endpoints, secrets in client code).
 
-State in the PR how each was checked.
+Use the access checks in section 10, and state in the PR how each was checked.
 
 **Repeated failure.** If the same approach fails twice, do not add emphasis and retry in the same session. Rewind, or start a fresh session with what was learned.
 
@@ -96,6 +98,15 @@ State in the PR how each was checked.
 
 Never commit or hardcode keys, tokens, passwords, private keys, credentials, production databases or sensitive data. Use environment variables or `.env` locally and the platform's secret store in production. Never expose secrets in browser code. Document variables in `.env.example`. Check before committing.
 
+**Access checks.** AI-built apps often miss these, so check them first, while building and again before release:
+
+1. **Cross-user access:** can user A see or change user B's data just by changing an ID in the request? Test with two accounts.
+2. **Exposed keys:** are any API keys in the frontend code, the built bundle or the git repository, including its history?
+3. **Database rules:** are the access rules (for Supabase: row-level security and role grants) actually switched on, not just written?
+4. **Server-side permissions:** does the server check permissions on every request, or does the UI only hide the button? Call the endpoint directly to find out.
+
+Run security tests only on Julian's own apps or practice labs. Never scan or probe anyone else's site without permission; it can be an offence under Singapore's Computer Misuse Act.
+
 ## 11. Database safety
 
 Treat changes as potentially destructive. Prefer additive, reversible, explicit migrations that preserve data and compatibility. Never silently drop tables, rewrite migration history or run destructive SQL on non-scratch data. No global rule yet for migration tooling, backups, SQLite journal mode or database file location; follow the repository.
@@ -103,6 +114,14 @@ Treat changes as potentially destructive. Prefer additive, reversible, explicit 
 ## 12. Documentation and delivery
 
 Update README, CHANGELOG, inline docs or `AGENTS.md` when behaviour changes; no ceremonial docs. Deliver complete files or diffs without placeholders. Preserve backwards compatibility where practical and state material assumptions.
+
+**README screenshots:** every repository, existing or new, whose app has something to see (web, desktop, game, or bot chat) shows it in the README's `Screenshots` section. Forks and archived repositories are exempt.
+
+- Use at least one real, current screenshot of the main screen. Add a short GIF where motion or a workflow explains the app better.
+- New repositories: include it before the first release. Existing repositories without one: add it the next time you work there.
+- Replace images when the interface changes noticeably.
+- Store them in the repository (`docs/screenshots/` unless it already has a place), with relative links and alt text. Keep files small, GIFs ideally under 5 MB.
+- Use demo data only: no client or personal data, secrets or private addresses in the image.
 
 ## 13. Shared tooling and ventures
 

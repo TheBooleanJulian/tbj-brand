@@ -47,6 +47,16 @@ host = "cloudflare-workers"
 data = "supabase"
 homepage = "https://loyalty.accurova.com"
 
+[repo."accurova-media-kit"]
+status = "live"
+tier = "product"
+venture = "accurova"
+description = "Accurova logos and company text for partners to download."
+homepage = "https://media-kit.accurova.com"
+wave = 1
+host = "cloudflare-workers"
+data = "none"
+
 [repo."accurova-payment"]
 status = "live"
 tier = "product"
@@ -148,8 +158,13 @@ description = "A lightweight local desktop tool for reading *and* batch-editing 
 wave = 1
 
 [repo."followtrain"]
+status = "live"
 tier = "archive"
 description = "Social following made easy — a platform for managing and growing your social presence."
+homepage = "https://followtrain-v1.thebooleanjulian.dev"
+host = "cloudflare-workers"
+data = "none"
+notes = "Archived 2026-12-22 with a static demo (sample data, no backend)."
 successor = "followtrain-v2"
 wave = 2
 
@@ -246,18 +261,26 @@ description = "Instantly find the right open-source license — for developers w
 wave = 1
 
 [repo."luxsync"]
+status = "live"
 tier = "archive"
 venture = "accurova"
 description = "LuxSync is a secure photo gallery platform that seamlessly integrates Backblaze B2 storage with Supabase database management. It provides a password-protected a"
+homepage = "https://luxsync-v1.thebooleanjulian.dev"
+host = "cloudflare-workers"
+data = "none"
+notes = "Archived 2026-12-22 with a static demo (sample data, no backend)."
 successor = "luxsync-v3"
 wave = 2
 
 [repo."luxsync-v2"]
-status = "retired"
+status = "live"
 tier = "archive"
-notes = "Retired 2026-10-26, not migrated off Zeabur (superseded by luxsync-v3)."
 venture = "accurova"
 description = "A dark-themed React photo gallery with an editable bento grid, drag-and-drop reordering, and one-click static export."
+homepage = "https://luxsync-v2.thebooleanjulian.dev"
+host = "cloudflare-workers"
+data = "none"
+notes = "Archived 2026-12-22 with a static demo (sample data, no backend)."
 successor = "luxsync-v3"
 wave = 2
 
@@ -276,14 +299,24 @@ description = "AutoHotkey remapper for a 16-key + dual-encoder USB macro pad, wi
 wave = 2
 
 [repo."mikew-gcal-v1"]
+status = "live"
 tier = "archive"
 description = "Automatically scrapes Mikew's busking schedule and syncs it to Google Calendar with Telegram notifications."
+homepage = "https://mikew-gcal-v1.thebooleanjulian.dev"
+host = "cloudflare-workers"
+data = "none"
+notes = "Archived 2026-12-22 with a static demo (sample data, no backend)."
 successor = "mikew-gcal-v3"
 wave = 2
 
 [repo."mikew-gcal-v2"]
+status = "live"
 tier = "archive"
 description = "Scrapes a busker's performance schedule daily and syncs it automatically to Google Calendar."
+homepage = "https://mikew-gcal-v2.thebooleanjulian.dev"
+host = "cloudflare-workers"
+data = "none"
+notes = "Archived 2026-12-22 with a static demo (sample data, no backend)."
 successor = "mikew-gcal-v3"
 wave = 2
 
@@ -470,13 +503,13 @@ data = "none"
 notes = "Created 2026-12-07. Python CLI (Milestones 0-2); web app and hosting decided at Milestone 6."
 
 [repo."sg-observatory"]
-status = "not-deployed"
+status = "live"
 tier = "themed"
 description = "Real-time 2.5D environmental digital twin of Singapore (weather, flooding, heat, air quality) on open data."
 wave = 2
 host = "cloudflare-workers"
 data = "supabase"
-notes = "Created 2026-12-21. Phase 0+1 (map foundation) in PR #1. Hono Worker + Supabase schema sg_observatory planned; own light/teal palette from the spec, so UI exempt."
+notes = "Live at sg-observatory.thebooleanjulian.dev via Workers Builds on main. Julian Unified UI since 0.2.0 (2026-12-23). Phases 0-5 of 6 built, except coastal water levels (0.3.1). Radar and forecast feeds are for non-commercial use only."
 
 [repo."snake-game"]
 tier = "external"
@@ -506,10 +539,30 @@ tier = "tool"
 description = "Auto-forward posts from a Telegram channel to a WhatsApp group — text, photos, videos, GIFs, audio, documents, stickers, and polls."
 wave = 2
 
+[repo."thebooleanjulian-404"]
+status = "live"
+tier = "tool"
+venture = "tbj"
+description = "Fallback 404 page for unused thebooleanjulian.dev and accurova.com subdomains."
+wave = 2
+host = "cloudflare-workers"
+data = "none"
+notes = "Holds the wildcard routes for both zones and relies on their wildcard AAAA 100:: DNS records. Never add another wildcard route."
+
 [repo."thebooleanjulian-bot-core"]
 tier = "tool"
 description = "Opt-in shared building blocks for TheBooleanJulian's Telegram bots — extracted from what the bots actually do, not designed top-down."
 wave = 1
+
+[repo."thebooleanjulian-media-kit"]
+status = "live"
+tier = "product"
+venture = "tbj"
+description = "TheBooleanJulian logos and text for partners to download."
+homepage = "https://media-kit.thebooleanjulian.dev"
+wave = 1
+host = "cloudflare-workers"
+data = "none"
 
 [repo."thebooleanjulian-oracle"]
 status = "live"
@@ -530,6 +583,16 @@ wave = 1
 tier = "tool"
 wave = 2
 notes = "Empty repository (no commits). Push a first commit or delete it."
+
+[repo."universal-zoom"]
+status = "live"
+tier = "tool"
+venture = "tbj"
+description = "Interactive zoom from the Planck length to the observable universe, with a true-scale dive into a computer chip."
+homepage = "https://universal-zoom.thebooleanjulian.dev"
+host = "cloudflare-workers"
+wave = 2
+data = "none"
 
 [repo."vaultflow-ingest"]
 host = "local"
@@ -695,11 +758,39 @@ wave = 2
 host = "cloudflare-workers"
 data = "none"
 
-[repo."tbj-brand"]
+[repo."straits-run"]
+status = "live"
+homepage = "https://straits-run.thebooleanjulian.dev"
+tier = "themed"
+venture = "tbj"
+description = "Browser driving game on Singapore's expressways, built with Three.js. Early prototype."
+wave = 2
+host = "cloudflare-workers"
+data = "none"
+
+[repo."shin-sekai"]
+status = "not-deployed"
+tier = "themed"
+venture = "tbj"
+description = "Browser-based third-person exploration game set in a fictional Singapore heartland town. Pre-production."
+wave = 2
+host = "local"
+data = "none"
+
+[repo."thebooleanjulian-brand"]
 tier = "tool"
+notes = "Renamed from tbj-brand on 2026-12-25."
 venture = "tbj"
 description = "Shared standards, agent instructions, repo registry and sync engine."
 wave = 2
+
+[repo."thebooleanjulian-world"]
+status = "not-deployed"
+tier = "tool"
+venture = "tbj"
+description = "The shared Singapore world for TheBooleanJulian's games: roads, streets and the built map, car physics, traffic, sky and sound. Used by Straits Run and Shin Sekai."
+wave = 2
+notes = "Created 2026-12-25 as tbj-world and renamed the same day, from straits-run's engine and map (Julian chose a shared package). A library, not deployed on its own. Private until Julian makes it public; the games' builds and the map's ODbL terms need it public."
 
 [repo."transparent-bg"]
 successor = "background-be-gone"
@@ -731,3 +822,23 @@ venture = "fan"
 description = "Number board for a limited edition XYMIKU.39 hairclip."
 homepage = "https://xy-hairclip.thebooleanjulian.dev"
 wave = 2
+
+[repo."accurova-3dmodel"]
+status = "not-deployed"
+host = "local"
+data = "none"
+tier = "tool"
+venture = "accurova"
+description = "Accurova-branded 3D model of a full-frame DSLR with a 24-70mm f/2.8 zoom, built in code with Blender, for games and product visuals."
+wave = 2
+notes = "Created 2026-12-23. Private. GLB/glTF/OBJ/FBX are committed build outputs from source/build_camera.py; nothing to deploy."
+
+[repo."thebooleanjulian-games"]
+status = "live"
+tier = "tool"
+venture = "tbj"
+description = "Hub for TheBooleanJulian's playable games."
+wave = 2
+host = "cloudflare-workers"
+data = "none"
+homepage = "https://games.thebooleanjulian.dev"
