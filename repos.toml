@@ -861,10 +861,12 @@ data = "none"
 homepage = "https://games.thebooleanjulian.dev"
 
 [repo."quiz-vibe-coder"]
-status = "not-deployed"
+status = "live"
 tier = "themed"
 venture = "tbj"
 description = "A branching 10-question quiz about how you build with AI: ten decisions, three routes, eight vibe coder archetypes."
+homepage = "https://quiz-vibe-coder.thebooleanjulian.dev"
 wave = 2
+host = "cloudflare-workers"
 data = "none"
-notes = "Static single-page quiz (index.html + quiz.js), no build step. Public repo. Local folder was vibe-coder-quiz; not deployed."
+notes = "Static single-page quiz (index.html + quiz.js), no build step. Public repo. Deployed by hand with wrangler (static assets, custom domain, workers_dev off); no Workers Builds yet. Local folder was vibe-coder-quiz."
