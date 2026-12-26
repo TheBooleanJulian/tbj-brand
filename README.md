@@ -1,8 +1,8 @@
-<p align="center"><img src=".github/assets/hero.png" alt="tbj-brand: One source of truth for every TheBooleanJulian repo, and a bot that keeps them in line" width="100%"></p>
+<p align="center"><img src=".github/assets/hero.png" alt="thebooleanjulian-brand: One source of truth for every TheBooleanJulian repo, and a bot that keeps them in line" width="100%"></p>
 
 <div align="center">
 
-# tbj-brand
+# thebooleanjulian-brand
 
 **One source of truth for every TheBooleanJulian repo — and a bot that keeps them all in line.**
 
@@ -28,7 +28,7 @@ Anything with legal or deployment consequences — relicensing, renaming `master
 ## How it fits together
 
 ```
-tbj-brand (this repo)                         every other repo
+thebooleanjulian-brand (this repo)                         every other repo
 ├── brand.toml   identity, palette, policy    ├── README.md   ← managed blocks inside
 ├── repos.toml   tier/venture/wave per repo   ├── .tbj.toml   ← "conforms to v1.0.0"
 ├── tokens/      design tokens (2 palettes)   ├── brand/tokens.css
@@ -52,7 +52,7 @@ TheBooleanJulian/TheBooleanJulian → profile README generated from repos.toml
 ## Quick Start
 
 ```bash
-git clone https://github.com/TheBooleanJulian/tbj-brand && cd tbj-brand
+git clone https://github.com/TheBooleanJulian/thebooleanjulian-brand && cd thebooleanjulian-brand
 python -m tbjsync audit --repos-dir ~/code          # score local clones, change nothing
 python -m tbjsync fix   --repo ~/code/qr-forge      # see exactly what a PR would contain
 git -C ~/code/qr-forge diff
@@ -60,7 +60,7 @@ git -C ~/code/qr-forge diff
 
 ## Setup (one time)
 
-1. **Create this repo** as `TheBooleanJulian/tbj-brand` (public — other repos' workflows read it) and push.
+1. **Create this repo** as `TheBooleanJulian/thebooleanjulian-brand` (public — other repos' workflows read it) and push.
 2. **Tag it** so reusable workflows resolve: `git tag v1 && git push origin v1`.
 3. **Create `TheBooleanJulian/.github`** (public) from the `dotgithub/` folder.
 4. **Add a token**: a fine-grained PAT with access to all repositories and *Contents*, *Pull requests* and *Workflows* set to read/write. Save it here as the Actions secret `TBJ_SYNC_TOKEN`.
@@ -132,7 +132,7 @@ tests/       pytest suite
 - **v1.1.0** — *2026-10-26* — Infrastructure alignment: `[infra]` policy in brand.toml, per-repo `host` / `data`, report-only `infra_host` and `data_store` checks, `docs/alignment.md` off-case register, UTF-8 console output on Windows.
 - **v1.0.0** — *2026-10-25* — Initial release: 16 checks, managed blocks with legacy migration, wave-based PR sync, reusable conformance/Python/Node CI, two token palettes, profile generator, `.github` community files.
 
-<!-- tbj:license:start · managed by tbj-brand — edits inside are overwritten -->
+<!-- tbj:license:start · managed by thebooleanjulian-brand — edits inside are overwritten -->
 ## License
 
 This project is dual licensed.
@@ -141,7 +141,7 @@ This project is dual licensed.
 - **Commercial License** — for organisations that want to embed, modify, or distribute this software without AGPLv3's obligations. See [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md).
 <!-- tbj:license:end -->
 
-<!-- tbj:footer:start · managed by tbj-brand — edits inside are overwritten -->
+<!-- tbj:footer:start · managed by thebooleanjulian-brand — edits inside are overwritten -->
 ---
 
 <div align="center">

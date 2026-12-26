@@ -1,33 +1,33 @@
 # AGENTS.md (global)
 
-Instructions for every AI agent (Claude Code, Claude web and others) working on TheBooleanJulian, Accurova, Upteach and related projects. A repository's own `AGENTS.md` takes precedence for that repository.
+Instructions for every AI agent (Claude Code, Claude web and others) working on TheBooleanJulian, Accurova, Upteach and related projects. A repository's own `AGENTS.md` takes precedence.
 
 ## 1. Context and priorities
 
-One person runs and maintains these projects. Much of the work ships to real users and clients, so treat production-facing work as production code.
+One person runs and maintains these projects; much of the work ships to real users and clients, so treat production-facing work as production code. Prefer readable code over clever or abstract code.
 
-Optimise in roughly this order: low maintenance, simplicity, minimal or zero external dependencies, portability, consistency across projects, production reliability. Prefer readable code over clever or abstract code.
+Optimise in order: low maintenance, simplicity, minimal or zero external dependencies, portability, consistency across projects, production reliability.
 
 ## 2. Check before building
 
 Before planning or building anything new:
 
-1. Read `repos.toml` in `TheBooleanJulian/tbj-brand`.
-2. Search the GitHub account's repositories by name, description and README. The registry may be incomplete.
-3. Report anything that already does all or part of the job, including its state if known (live, preview, not deployed, retired). If unknown, say so.
+1. Read `repos.toml` in `TheBooleanJulian/thebooleanjulian-brand`.
+2. Search the GitHub account's repositories by name, description and README; the registry may be incomplete.
+3. Report anything that already does all or part of the job, with its state if known (live, preview, not deployed, retired); if unknown, say so.
 4. Extend or reuse it unless Julian chooses to start fresh.
 5. When creating a repository, add it to `repos.toml` in the same piece of work.
 
-`status` in `repos.toml` is `live`, `preview`, `not-deployed` or `retired`; no value means unknown. Update it when deployment state changes. Work may exist only on `dev` or a feature branch, so check branches before concluding something was not built.
+`status` in `repos.toml` is `live`, `preview`, `not-deployed` or `retired`; no value means unknown — update it when deployment state changes. Work may exist only on `dev` or a feature branch, so check branches before concluding something was not built.
 
 ## 3. Handoff between agents
 
-- GitHub is the source of truth. Synced folders are not a way to exchange work.
+- GitHub is the source of truth; synced folders are not a way to exchange work.
 - Read the target repository's `README.md`, `AGENTS.md` and `handover.md` (if present) before starting.
 - Save agreed plans in the target repository as `docs/plans/YYYY-MM-DD-name.md`, on a feature branch with a PR into `dev`.
 - Before ending a session, commit and push to a feature branch, or say plainly what is unpushed.
 - If GitHub cannot be reached, say so instead of working from memory.
-- This repository may be public. Never save secrets, client data, personal data, infrastructure addresses or security findings in a public repository.
+- Repositories may be public: never save secrets, client data, personal data, infrastructure addresses or security findings in a public repository.
 
 ## 4. Core behaviour
 
@@ -44,32 +44,25 @@ Before planning or building anything new:
 
 **HTTP services:** keep the repository's existing framework and server conventions.
 
-**Telegram bots:** polling by default for local and not-yet-migrated bots. Bots migrated to Cloudflare Workers use webhooks. Switching any other bot needs approval. Reuse shared bot patterns.
+**Telegram bots:** polling by default for local and not-yet-migrated bots; bots migrated to Cloudflare Workers use webhooks. Switching any other bot needs approval. Reuse shared bot patterns.
 
-**Data:** services moving off Zeabur use their own schema in the shared Supabase project, with a least-privilege role (see `thebooleanjulian-db`; bots use the database module in `thebooleanjulian-bot-core`). Redis and D1 are not used for them. SQLite is the default for local tools and unmigrated services. Do not change storage merely for theoretical scale.
+**Data:** services moving off Zeabur use their own schema in the shared Supabase project with a least-privilege role (see `thebooleanjulian-db`; bots use the database module in `thebooleanjulian-bot-core`). Redis and D1 are not used for them. SQLite is the default for local tools and unmigrated services. Do not change storage merely for theoretical scale.
 
-**Hosting:** new and migrated work targets Cloudflare Workers with Supabase for data. Do not create new Zeabur projects or services. Zeabur is legacy only. Check the migration status in the private workspace notes before touching any deployment; if you cannot see them, ask. Deploy-on-push uses Cloudflare Workers Builds, which must be connected per repository.
+**Hosting:** new and migrated work targets Cloudflare Workers with Supabase for data. Do not create new Zeabur projects or services; Zeabur is legacy only. Check the migration status in the private workspace notes before touching any deployment; if you cannot see them, ask. Deploy-on-push uses Cloudflare Workers Builds, connected per repository.
 
 **CI:** GitHub Actions. Preserve existing configuration and keep it proportionate.
 
 ## 6. Design system: Julian Unified UI
 
-Global default unless a repository explicitly overrides it. Read `julian-unified-ui-design-system.md` and use `tokens/unified.json` from `tbj-brand`.
-
-| Token | Dark | Light | Use |
-|---|---|---|---|
-| `bg` | `#05060d` | `#f3f5ff` | Page background |
-| `surface` | `#0b0e1a` | `#ffffff` | Panels, sidebar, inputs |
-| `surface-raised` | `#121629` | `#eaeefc` | Cards, menus, row hover |
-| `ink` | `#e8ecff` | `#0b1030` | Primary text |
-| `cyan` | `#00e5ff` | `#00c8e8` | Primary accent: actionable |
-| `magenta` | `#ff2bd6` | `#f01fc8` | Secondary accent: live or special |
-
-Use `cyan-ink` / `magenta-ink` for accent text and borders, and `on-accent` (`#02101a`) on accent fills. Use tokens, not hard-coded hex. Invent no new brand colours.
+Global default unless a repository explicitly overrides it. Read `julian-unified-ui-design-system.md` and take token values from `tokens/unified.json` in `thebooleanjulian-brand` (dark/light pairs: `bg`, `surface`, `surface-raised`, `ink`, `cyan`, `magenta`). Use tokens, not hard-coded hex; invent no new brand colours. `cyan-ink` / `magenta-ink` for accent text and borders, `on-accent` on accent fills.
 
 Fonts: Chakra Petch (display, titles, labels), IBM Plex Sans (body), JetBrains Mono (code, data, numbers, paths, timestamps), with system fallbacks. No other typefaces.
 
 Dark is the default; light mode keeps the same layout (`data-theme`, following `prefers-color-scheme` first). Contrast 4.5:1 for text and 3:1 for meaningful borders. One magenta element per region. The cyan to magenta gradient is only for the tab underline, progress, brand mark and one hero hairline. Functional layouts over decoration; no generic framework styling that conflicts. Legacy teal/gold (`tokens/legacy.json`) is only for unmigrated apps.
+
+**App footer:** every new project with a user interface shows the footer text "Built by TheBooleanJulian". README footers are separate: `tbjsync` manages them from `brand.toml`.
+
+**Game startup splash:** every TheBooleanJulian game, current and new, opens with the shared animated logo and jingle, then fades into its main menu. Before building or changing a game, read `splash/README.md` in `TheBooleanJulian/thebooleanjulian-games` and copy the files from its `splash/dist/`. Do not make another splash or edit the copies.
 
 ## 7. Dependencies
 
@@ -77,7 +70,9 @@ Every dependency is a maintenance liability. First consider the standard library
 
 ## 8. Testing
 
-Match testing to risk. Add regression tests for bugs and core logic where practical. Manual checks are fine for simple UI changes. Do not chase coverage. State what was and was not verified. Follow the project's existing tools.
+Match testing to risk. Add regression tests for bugs and core logic where practical; manual checks are fine for simple UI changes. Do not chase coverage. State what was and was not verified. Follow the project's existing tools.
+
+Build and verify are separate: agree the expected test outcomes first, and do not let the implementing agent edit confirmed tests to make them pass. AI review alone is not a quality gate.
 
 ## 9. Git workflow
 
@@ -87,11 +82,32 @@ Match testing to risk. Add regression tests for bugs and core logic where practi
 - Agents may create and merge PRs within the approval boundaries below.
 - Conventional Commits: `feat:`, `fix:`, `refactor:`, `docs:`, `test:`, `chore:`. Keep commits focused.
 - PRs explain what and why, validation, migration and deployment effects, and any new dependency.
-- Run relevant local checks. Do not bypass failing CI. When changing dependencies, Docker, run commands or deployment, check CI and deployment compatibility.
+- Run relevant local checks; do not bypass failing CI. When changing dependencies, Docker, run commands or deployment, check CI and deployment compatibility.
+
+**Release gates.** Before promoting `dev` → `main` for any app with users or a public URL, confirm all three. Failing any one blocks release:
+
+1. Authentication and authorisation are implemented on every non-public route.
+2. Data is isolated per user or tenant (for Supabase: the schema's role and policies, not just the UI).
+3. Nothing is publicly exposed unintentionally (routes, buckets, debug endpoints, secrets in client code).
+
+Use the access checks in section 10, and state in the PR how each was checked.
+
+**Repeated failure.** If the same approach fails twice, do not add emphasis and retry in the same session. Rewind, or start a fresh session with what was learned.
+
+**Enforcement.** Rules in this file are context, not guarantees. Anything that must never happen (push to `main`, destructive SQL, reading secrets) is enforced by permissions, sandboxing or hooks, not by this file alone.
 
 ## 10. Secrets and sensitive data
 
 Never commit or hardcode keys, tokens, passwords, private keys, credentials, production databases or sensitive data. Use environment variables or `.env` locally and the platform's secret store in production. Never expose secrets in browser code. Document variables in `.env.example`. Check before committing.
+
+**Access checks.** AI-built apps often miss these, so check them first, while building and again before release:
+
+1. **Cross-user access:** can user A see or change user B's data just by changing an ID in the request? Test with two accounts.
+2. **Exposed keys:** are any API keys in the frontend code, the built bundle or the git repository, including its history?
+3. **Database rules:** are the access rules (for Supabase: row-level security and role grants) actually switched on, not just written?
+4. **Server-side permissions:** does the server check permissions on every request, or does the UI only hide the button? Call the endpoint directly to find out.
+
+Run security tests only on Julian's own apps or practice labs. Never scan or probe anyone else's site without permission; it can be an offence under Singapore's Computer Misuse Act.
 
 ## 11. Database safety
 
@@ -101,9 +117,17 @@ Treat changes as potentially destructive. Prefer additive, reversible, explicit 
 
 Update README, CHANGELOG, inline docs or `AGENTS.md` when behaviour changes; no ceremonial docs. Deliver complete files or diffs without placeholders. Preserve backwards compatibility where practical and state material assumptions.
 
+**README screenshots:** every repository, existing or new, whose app has something to see (web, desktop, game, or bot chat) shows it in the README's `Screenshots` section. Forks and archived repositories are exempt.
+
+- Use at least one real, current screenshot of the main screen. Add a short GIF where motion or a workflow explains the app better.
+- New repositories: include it before the first release. Existing repositories without one: add it the next time you work there.
+- Replace images when the interface changes noticeably.
+- Store them in the repository (`docs/screenshots/` unless it already has a place), with relative links and alt text. Keep files small, GIFs ideally under 5 MB.
+- Use demo data only: no client or personal data, secrets or private addresses in the image.
+
 ## 13. Shared tooling and ventures
 
-Before building a capability, look for an existing implementation. Extract shared code only when several systems benefit.
+Look for an existing implementation before building a capability; extract shared code only when several systems benefit.
 
 - **Accurova:** reliability, professional presentation, fast loading, clear flows.
 - **TheBooleanJulian:** resilience, inspectability, portability, low overhead.

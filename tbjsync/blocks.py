@@ -2,7 +2,7 @@
 
 A managed block looks like:
 
-    <!-- tbj:footer:start · managed by tbj-brand — edits inside are overwritten -->
+    <!-- tbj:footer:start · managed by thebooleanjulian-brand — edits inside are overwritten -->
     ...content...
     <!-- tbj:footer:end -->
 
@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import re
 
-NOTE = "managed by tbj-brand — edits inside are overwritten"
+NOTE = "managed by thebooleanjulian-brand — edits inside are overwritten"
 
 
 def start(name: str) -> str:

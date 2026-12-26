@@ -1,6 +1,6 @@
-# Managed by tbj-brand — edits are overwritten on the next sync.
+# Managed by thebooleanjulian-brand — edits are overwritten on the next sync.
 # Runs the TheBooleanJulian standards check (and stack CI where detected)
-# using reusable workflows from ${owner}/tbj-brand, so CI logic lives in one place.
+# using reusable workflows from ${owner}/thebooleanjulian-brand, so CI logic lives in one place.
 name: TBJ
 
 on:
@@ -11,5 +11,5 @@ on:
 
 jobs:
   conformance:
-    uses: ${owner}/tbj-brand/.github/workflows/conformance.yml@v1
+    uses: ${owner}/thebooleanjulian-brand/.github/workflows/conformance.yml@v1
 ${stack_jobs}
