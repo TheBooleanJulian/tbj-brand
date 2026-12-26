@@ -842,3 +842,12 @@ wave = 2
 host = "cloudflare-workers"
 data = "none"
 homepage = "https://games.thebooleanjulian.dev"
+
+[repo."quiz-vibe-coder"]
+status = "not-deployed"
+tier = "themed"
+venture = "tbj"
+description = "A branching 10-question quiz about how you build with AI: ten decisions, three routes, eight vibe coder archetypes."
+wave = 2
+data = "none"
+notes = "Static single-page quiz (index.html + quiz.js), no build step. Public repo. Local folder was vibe-coder-quiz; not deployed."
