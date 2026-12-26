@@ -12,6 +12,12 @@ tier = "themed"
 description = "Build your 3D printing empire from a single bedroom printer."
 wave = 2
 
+[repo."accurova-black-n-white-chromatic-daily"]
+tier = "tool"
+venture = "accurova"
+description = "Telegram bot: send a photo, get it back in the day's selective colour (B&W on Saturday) on an Accurova editorial card."
+wave = 2
+
 [repo."accurova-bni"]
 status = "live"
 tier = "product"
