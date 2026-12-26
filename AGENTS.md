@@ -165,3 +165,27 @@ These priorities do not override the global stack or workflow.
 Not yet global: PR template, minimum Python version, formatter and linter, type checking, logging and monitoring, alert destination, README structure, repository naming, SQLite migration and backup policy, release and versioning policy, shared bot-core contracts. Inspect first; do not settle these silently.
 
 **Default sequence:** inspect → check for existing work → reuse → smallest viable change → test what matters → document → merge through the workflow.
+
+## 17. Refactoring
+
+Julian's criteria, in their words:
+
+> Full seperation of concerns
+>
+> MVC architecture
+>
+> Full adherence to the dry principle- identical codes goes in procedures, similar code into procedures with parameters
+>
+> Test coverage to ensure identical functionality- or point
+>
+> split job into tasks that can be done under 200k context
+
+"Or point" is read as "or there is no point".
+
+- These apply to new code as it is written, and to refactoring work. They do not license refactoring inside a feature or fix task (sections 4 and 14 still hold).
+- **Tests first.** Before changing code, write characterisation tests that record what it does now, run them twice on untouched code, and have them confirmed. The implementing agent does not edit them. Code that cannot be covered is not refactored.
+- **Behaviour is identical.** No fixes or features in a refactor commit.
+- **MVC, mapped to fit.** Model: state and rules, no DOM or rendering. View: draws the model, changes nothing. Controller: input and events. In a game or other frame loop, the fixed-step update is the model and the per-frame draw is the view; do not add events or observers to per-frame code for the pattern's sake.
+- **Size.** Split work into tasks that each finish under 200k context and can be handed to an agent with no chat history: files to read, the change, the acceptance check. Do not read vendored, generated or data files to do them.
+- **Monthly pass.** About once a month, as its own requested task, repeat the refactor on active repositories: find duplicated code, split files that have grown past about 400 lines or 10k tokens, check the MVC boundaries and tests, and update the repository's file map. It should be small. Broad changes outside that scope still need approval (section 14).
+- Save each plan as in section 3.
