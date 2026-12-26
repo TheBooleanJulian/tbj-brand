@@ -12,6 +12,12 @@ tier = "themed"
 description = "Build your 3D printing empire from a single bedroom printer."
 wave = 2
 
+[repo."accurova-black-n-white-chromatic-daily"]
+tier = "tool"
+venture = "accurova"
+description = "Telegram bot: send a photo, get it back in the day's selective colour (B&W on Saturday) on an Accurova editorial card."
+wave = 2
+
 [repo."accurova-bni"]
 status = "live"
 tier = "product"
@@ -494,13 +500,13 @@ host = "cloudflare-workers"
 data = "none"
 
 [repo."sg-satellite-studio"]
-status = "not-deployed"
+status = "live"
 tier = "tool"
 description = "Turns an animation into a photomosaic of real, traceable Sentinel-2 satellite imagery of Singapore. First showcase: Bad Apple!!"
 wave = 2
-host = "local"
+host = "cloudflare-workers"
 data = "none"
-notes = "Created 2026-12-07. Python CLI (Milestones 0-2); web app and hosting decided at Milestone 6."
+notes = "Created 2026-12-07. Python CLI renders locally. Static showcase (site/) live 2026-12-09 at sg-satellite-studio.thebooleanjulian.dev, deployed with wrangler from a local clone (media git-ignored, no Workers Builds)."
 
 [repo."sg-observatory"]
 status = "live"
@@ -823,6 +829,17 @@ description = "Number board for a limited edition XYMIKU.39 hairclip."
 homepage = "https://xy-hairclip.thebooleanjulian.dev"
 wave = 2
 
+[repo."thebooleanjulian-chronicles"]
+status = "live"
+tier = "tool"
+venture = "tbj"
+description = "Short stories and reflections by TheBooleanJulian, with a minimal web reader."
+homepage = "https://chronicles.thebooleanjulian.dev"
+host = "cloudflare-workers"
+data = "supabase"
+wave = 2
+notes = "Live on Workers Builds from main. worker.js adds a per-story read counter in schema thebooleanjulian_chronicles (thebooleanjulian-db #22); counter off until the Hyperdrive id is added to wrangler.jsonc."
+
 [repo."accurova-3dmodel"]
 status = "not-deployed"
 host = "local"
@@ -842,3 +859,12 @@ wave = 2
 host = "cloudflare-workers"
 data = "none"
 homepage = "https://games.thebooleanjulian.dev"
+
+[repo."quiz-vibe-coder"]
+status = "not-deployed"
+tier = "themed"
+venture = "tbj"
+description = "A branching 10-question quiz about how you build with AI: ten decisions, three routes, eight vibe coder archetypes."
+wave = 2
+data = "none"
+notes = "Static single-page quiz (index.html + quiz.js), no build step. Public repo. Local folder was vibe-coder-quiz; not deployed."
