@@ -97,7 +97,7 @@ Security and dependency findings are tracked privately and are deliberately not 
 | 82 | [stark-db](https://github.com/TheBooleanJulian/stark-db) | ? | ✅ AGPL-3.0 + commercial | 6/6 | ✅ | ✅ | – | – | – |
 | 83 | [stream-overlay-studio](https://github.com/TheBooleanJulian/stream-overlay-studio) | ? | ✅ AGPL-3.0 + commercial | 6/6 | ✅ | ✅ | – | – | – |
 | 84 | [Supercalifragilisticex](https://github.com/TheBooleanJulian/Supercalifragilisticex) | ? | ✅ AGPL-3.0 + commercial | 6/6 | ✅ | ✅ | – | ✅ | – |
-| 85 | [tbj-brand](https://github.com/TheBooleanJulian/tbj-brand) | ? | ✅ AGPL-3.0 + commercial | 5/6 | ✅ | ✅ | – | ✅ | issue#5 |
+| 85 | [thebooleanjulian-brand](https://github.com/TheBooleanJulian/thebooleanjulian-brand) | ? | ✅ AGPL-3.0 + commercial | 5/6 | ✅ | ✅ | – | ✅ | issue#5 |
 | 86 | [tg-to-wa](https://github.com/TheBooleanJulian/tg-to-wa) | ? | ✅ AGPL-3.0 + commercial | 6/6 | ✅ | ✅ | – | – | – |
 | 87 | [transparent-bg](https://github.com/TheBooleanJulian/transparent-bg) | ? | ✅ AGPL-3.0 + commercial | 6/6 | ✅ | ✅ | – | – | – |
 | 88 | [vaultflow-ingest](https://github.com/TheBooleanJulian/vaultflow-ingest) | ? | ✅ AGPL-3.0 + commercial | 6/6 | ✅ | ✅ | – | – | – |
